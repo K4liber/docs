@@ -2,7 +2,7 @@
 
 ## BOARD
 
-### 25. Buy Christmas presents (up to ~50 PLN each)
+### 25. Buy presents for Christmas 2026 (up to ~50 PLN each)
 
 - [x] Choose present for my mom
 
@@ -22,7 +22,7 @@ https://allegro.pl/oferta/kawa-mielona-etiopia-djimmah-100-arabica-swiezo-palona
 
 - [x] Choose present for my nephew
 
-https://allegro.pl/oferta/porsche-911-gt3-mint-green-124-bburago-19055304372
+https://allegro.pl/oferta/gra-ravensburger-zingo-18329438476
 
 - [x] Choose present for my aunt
 
@@ -58,6 +58,10 @@ I have multimedia from Potoczek chat from 2020-2024, but not from 2025.
 - [ ] Change the chain on my bike
 
 ### 9. Change the internet agreement to the new address
+
+### 27. [20271201-20271220] Buy presents for Christmas 2027
+
+- [ ] Choose present for my nephew: https://allegro.pl/oferta/porsche-911-gt3-mint-green-124-bburago-19055304372
 
 ## DONE
 
