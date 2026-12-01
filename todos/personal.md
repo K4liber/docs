@@ -4,39 +4,27 @@
 
 ### 25. Buy presents for Christmas 2026 (up to ~50 PLN each)
 
-- [x] Choose present for my mom
+- [x] Choose and buy presents for my mom & Adam
 
-https://allegro.pl/oferta/kawa-mielona-etiopia-djimmah-100-arabica-swiezo-palona-250g-10887490334
+2x https://allegro.pl/oferta/kawa-mielona-etiopia-djimmah-100-arabica-swiezo-palona-250g-10887490334
 
-- [x] Choose present for my brother
+- [x] Choose and buy a present for my brother
 
 https://allegro.pl/oferta/uchwyty-do-pompek-drewniane-paraletki-antyposlizgowa-podstawa-porecze-25-cm-17731740971
 
-- [x] Choose present for my sister
-
-https://allegro.pl/oferta/ziaja-korzenny-piernik-kompleksowa-pielegnacja-o-magicznym-zapachu-18931453413
-
-- [x] Choose present for my brother-in-law
-
-https://allegro.pl/oferta/kawa-mielona-etiopia-djimmah-100-arabica-swiezo-palona-250g-10887490334
-
-- [x] Choose present for my nephew
+- [x] Choose and buy a present for my nephew
 
 https://allegro.pl/oferta/gra-ravensburger-zingo-18329438476
 
-- [x] Choose present for my aunt
+- [x] Choose present for my sister & her husband
 
-https://allegro.pl/oferta/ziaja-korzenny-piernik-kompleksowa-pielegnacja-o-magicznym-zapachu-18931453413
+https://allegro.pl/oferta/mata-do-akupresury-zdrowotna-z-kolcami-pobudzajaca-krazenie-masaz-poduszka-12636241000
 
-- [x] Choose present for my uncle
+- [x] Choose and buy presents for my aunt and uncle
 
-https://allegro.pl/oferta/manfred-uglorz-atlas-golebi-polskie-rasy-18765268880
+https://allegro.pl/oferta/atlas-golebi-polskie-rasy-opis-63-golebi-manfred-uglorz-sbm-17936859563
 
-- [x] Choose present for Adam
-
-https://allegro.pl/oferta/zestaw-herbat-na-prezent-owocowe-sypane-6-x-50-g-box-upominek-na-swieta-13769297142
-
-- [ ] [20261201-] Order all gifts
+https://allegro.pl/oferta/atlas-roslin-200-polskich-gatunkow-aleksandra-halarewicz-tw-sbm-15863308807
 
 - [ ] Bring all the gifts to my mom's place
 
