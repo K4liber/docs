@@ -11,7 +11,8 @@
 - 8 hours of sleep.
 - Half an hour relaxing with memes/music/podcast/book before going to sleep.
 - 1-3 portions of electrolytes (magnesium and potassium) every day.
-- At least 30 minutes of cardio each morning, before breakfast.
+- At least 30 minutes of running each working day, before breakfast.
+- One longer run on a weekend (~10km).
 - Calisthenic session 3 times per week (push, pull, core).
 - Max naptime is 12 minutes.
 - 3 or 4 meals per day - breakfast, lunch, snack/desert (optional), dinner.

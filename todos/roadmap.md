@@ -2,7 +2,7 @@
 
 ## IN PROGRESS
 
-### 3. [HEALTH] Run 10 km below 1 hour with a heart rate below 150 bpm
+### 3. [HEALTH] Run 10 km below 1 hour
 
 ### 4. [HEALTH] Do a muscle-up
 
