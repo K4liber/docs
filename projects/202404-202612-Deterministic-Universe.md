@@ -1,4 +1,4 @@
-# The Theory of Fundamentally Deterministic Universe
+# Deterministic interpretations of quantum mechanics
 
 https://github.com/K4liber/quantum_entanglement
 
