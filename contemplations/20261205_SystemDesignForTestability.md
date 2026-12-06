@@ -1,2 +1,113 @@
-https://dev.to/sardarmudassaralikhan/testability-in-system-design-and-architecture-1hlg
+# System Design for An Automated Testability
 
+## Definitions
+
+- **test** — puts the system into a state $s_0$, applies an input $i$, observes an output $o$, and compares $o$ with an oracle.
+- **test oracle** — the answer to "do I know what *correct* means?"; kinds: example, invariant/contract, algebraic law, reference model, metamorphic relation.
+- **controllability** — can the test reach $s_0$ and deliver $i$ cheaply; via state as data, explicit state machines, one command surface.
+- **observability** — see $o$ without scraping internals; outputs = return values, emitted events, outbox, structured logs.
+- **determinism** — same $(s_0, i)$ → same $o$; injected clock/RNG/IDs, single writer per entity, controlled scheduling.
+- **testability** — how cheaply a system can be put into a state, driven, and checked; decided mostly by architecture, not by the test suite.
+- **design for testability** — designing so the four properties (controllability, observability, oracle, determinism) hold; software analogue of hardware DFT (scan chains, BIST), less formalized.
+- **test intent** — why a test was written: specification/acceptance, bug reproduction, smoke, performance, security.
+- **test scope** — unit / integration / end-to-end.
+- **test role** — a test is either a regression test or nothing; the role is played by the same test rerun after every change.
+- **regression testing** — an activity, not a kind of test: rerunning kept tests after every change to catch silent breaks.
+- **regression test** — broad (role) sense: any test that passed once and stays in the suite (every kept automated test except on its first run); narrow industry sense: a test added after a bug to prevent its return.
+- **regression suite** — the kept tests rerun on every change; the only artifact that encodes accumulated behavioural knowledge, cannot drift silently, and executes; prerequisite for refactoring.
+- **latent regression** — a regression that ships unnoticed; $E[\text{latent regressions}] = n\,p\,(1-c)$.
+- **seam** — a place where behaviour can be swapped without editing the code (Feathers 2004).
+- **effects inventory** — list of every effect/nondeterminism source (time, randomness, threads, network); anything not on it is a defect.
+- **test-induced design damage** — degradation caused by tests targeting internals; fix = black-box surfaces (Beck 2014).
+- **scenario test (example test)** — arrange a short event list, run commands, check outputs.
+- **table-driven test** — many examples as data rows against one pure function.
+- **property-based test** — generates inputs and checks that a property holds for all of them (Hypothesis, QuickCheck).
+- **invariant test** — a property that must hold in every reachable state.
+- **model-based test** — generates legal command sequences from an explicit state-machine model and checks invariants after each step (Hypothesis `RuleBasedStateMachine`, `eqc_statem`).
+- **contract test** — one shared suite run against both the fake and the real adapter so doubles cannot drift (Testcontainers in CI).
+- **differential test** — compares the output against a reference implementation (complex/ML/probabilistic output, immature runtimes).
+- **metamorphic relation** — a known relation between outputs of related inputs; an oracle when no expected value exists.
+- **reference model (reference implementation)** — a slow, simple, obviously-correct implementation used as an oracle.
+- **golden dataset** — fixed inputs with accepted outputs, used as an oracle (e.g. ML).
+- **snapshot test** — compares rendered output with a stored snapshot (thin UI view layer).
+- **mutation testing** — mutates the code and checks that tests fail; tests the tests, not the system (mutmut).
+- **smoke test** — a quick check that the basics work.
+- **performance test** — measured against an SLO threshold; a regression test only with a baseline/threshold in CI.
+- **scaling test** — the same answer on one core and many cores/GPU with real speedup.
+- **concurrency test** — races, deadlocks, thread safety, interleavings.
+- **unit test** — tests one unit in isolation; cheapest where the code is pure (table-driven + property tests almost free).
+- **integration test** — checks assumptions about things you do not own: inputs, formats, runtime, drivers.
+- **end-to-end (E2E) test** — drives the whole system via its public surface.
+- **in-process system test** — the whole system in-process with in-memory fakes instead of DB/HTTP.
+- **deterministic simulation testing** — controlled scheduling, every interleaving reproducible (FoundationDB, TigerBeetle, Antithesis).
+- **architecture test** — a CI check of architectural rules (import-linter, dependency-cruiser, ArchUnit).
+- **type check as a test** — strict mypy/pyright: runs in seconds, covers 100% of lines, never flakes; pushes $c$ toward 1 for interface-drift regressions.
+- **hermetic test (parallel-safe suite)** — no shared DB/staging, no sleeps, per-test seed printed on failure.
+- **exploratory testing / debugging script** — automation used to learn, not kept.
+- **one-off validation** — migration checks/conversion scripts: run once, discarded.
+- **manual testing (manual QA)** — people filling the regression role; "no automated tests" ≠ "no testing".
+- **test double (fake)** — a stand-in collaborator; in Python a plain class via duck typing (every parameter is an implicit port).
+- **mock** — a double whose tests risk drifting from reality ("mocks drift from reality").
+- **port** — a narrow domain-owned interface (`PaymentGateway`, not `ISql`); one fake + one shared contract suite each.
+- **contract suite** — shared contract tests run against the fake AND the real adapter.
+- **constructor injection** — collaborators passed as arguments; the Python form of a seam.
+- **composition root** — the single place where everything is constructed/wired; imports stay pure.
+- **monkeypatch (patch)** — pytest attribute replacement; "patch only ports" rule; fail CI on patching a non-port.
+- **session-scoped fixture** — global state with extra steps.
+- **import-time side effect** — config reads/client construction/handler registration at import; breaks hermeticity.
+- **interface-drift regression** — an interface change that breaks callers.
+- **functional core, imperative shell** — pure decisions in the core, effects at the shell; table-driven + property tests become almost free.
+- **state is data, behavior is functions** — arranging a test = a short event list; enables replay-based debugging.
+- **step function (reducer)** — `next_state, effects = step(state, input, env)`; the reducer/event-sourcing/Elm shape; the limiting case of testability.
+- **explicit lifecycle state machine** — enables model-based testing.
+- **contracts as executable oracles** — pre/post-conditions + invariants checked at runtime, also in production.
+- **nondeterminism injection** — clock, RNG, IDs as injected dependencies.
+- **single writer per entity** — makes races deterministically testable.
+- **scenario builder** — constructs complex states from events instead of long workflows.
+- **seed** — makes a generated test reproducible; printed on failure.
+- **replay-based debugging** — reproduce a failure by replaying events with the same seed.
+- **test harness** — in-process bootstrap, fakes, scenario builder, time control, seed reporting.
+- **harness-first process** — observable contract → oracle per feature → effects/seams → harness → components; gated by a scorecard (suite time, % tests needing real I/O, flake rate, % pure code, tests broken by a refactor).
+- **flaky test** — a failure that no longer distinguishes "code broke" from "test unreliable".
+- **brittle test** — coupled to internals; red on every refactor.
+- **slow suite** — dominated by arranging state via DB/HTTP.
+- **untestable branch** — a state reachable only via a long workflow.
+- **quarantined / skipped / non-gated test** — a test that isn't run protects nothing.
+- **ad hoc load test** — no baseline; not a regression test.
+- **users as the regression suite** — without a suite, failures surface late, in the worst place.
+- **canary** — production monitoring for what the suite can't catch.
+- **SLO threshold** — the pass/fail line that makes a performance test a regression test.
+- **fitness function** — an automated metric detecting architectural erosion.
+- **general rule** — every guarantee (types, purity, ownership, formal proof) removes a class of bugs and therefore a class of tests; three needs remain — does the code match the intent, are the assumptions about the outside world true, do the parts work together.
+
+## Tools
+
+- pytest
+- Hypothesis
+- QuickCheck
+- eqc_statem
+- Testcontainers
+- import-linter
+- dependency-cruiser
+- ArchUnit
+- coverage.py
+- mutmut
+- pytest-xdist
+- freezegun
+- time-machine
+- mypy/pyright
+
+## Sources
+
+- Testability in system Design and Architecture, Sardar Mudassar Ali Khan, 2023, https://dev.to/sardarmudassaralikhan/testability-in-system-design-and-architecture-1hlg
+- Boundaries, Gary Bernhardt, 2012, https://www.destroyallsoftware.com/talks/boundaries
+- Growing Object-Oriented Software, Guided by Tests, Steve Freeman & Nat Pryce, 2009, https://www.informit.com/store/growing-object-oriented-software-guided-by-tests-9780321503626
+- Working Effectively with Legacy Code, Michael Feathers, 2004, https://www.informit.com/store/working-effectively-with-legacy-code-9780131177055
+- Testing Object-Oriented Software, Robert V. Binder, 1994
+- QuickCheck: A Lightweight Tool for Random Testing of Haskell Programs, Koen Claessen & John Hughes, 2000, https://doi.org/10.1145/351240.351266
+- Testing Distributed Systems with Deterministic Simulation, Will Wilson, 2023, https://youtu.be/4fFDFbi3toc
+- Building Evolutionary Architectures, Neal Ford, Rebecca Parsons & Patrick Kua, 2017, https://evolutionaryarchitecture.com/
+- Software Engineering at Google, Titus Winters, Tom Manshreck & Hyrum Wright, 2020, https://abseil.io/resources/swe-book
+- Architecture Patterns with Python, Harry Percival & Bob Gregory, 2020, https://www.cosmicpython.com/
+- Specifying Systems: The TLA+ Language and Tools for Hardware and Software Engineers, Leslie Lamport, 2002, https://lamport.azurewebsites.net/tla/book.html
+- Is TDD Dead? (Test-Induced Design Damage), Kent Beck, Martin Fowler & David Heinemeier Hansson, 2014, https://martinfowler.com/articles/is-tdd-dead/
