@@ -1,39 +1,53 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My favourite quotes</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home</title>
+  <style>
+    :root {
+      --memes-bg: #2563eb;
+      --quotes-bg: #f59e0b;
+      --label: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 100vh;
+    }
+
+    .tile {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--label);
+      font-size: clamp(2rem, 6vw, 4rem);
+      text-decoration: none;
+      text-transform: lowercase;
+    }
+
+    .tile--memes { background: var(--memes-bg); }
+    .tile--quotes { background: var(--quotes-bg); }
+
+    @media (max-width: 640px) {
+      body {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
-  <main>
-    <h1>My favourite quotes</h1>
-
-    <div class="search-row">
-      <input
-        id="search"
-        type="search"
-        placeholder='e.g. "staying motivated through challenges"'
-        autocomplete="off"
-        autofocus
-        disabled
-      />
-      <span id="status" class="status">loading model…</span>
-    </div>
-
-    <ul id="results" class="results"></ul>
-    <nav id="pager" class="pager"></nav>
-
-    <template id="card">
-      <li class="card">
-        <span class="index"></span>
-        <blockquote></blockquote>
-        <cite></cite>
-      </li>
-    </template>
-  </main>
-
-  <script type="module" src="main.js"></script>
+  <a class="tile tile--memes" href="memes/">memes</a>
+  <a class="tile tile--quotes" href="quotes/">quotes</a>
 </body>
 </html>

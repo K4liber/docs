@@ -34,6 +34,15 @@ main {
 h1 { font-size: 2.2rem; margin: 0; }
 .subtitle { color: var(--muted); margin-top: 0.25rem; }
 
+.back { margin: 0 0 1rem; }
+.back a {
+  color: var(--muted);
+  font-family: system-ui, sans-serif;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+.back a:hover { color: var(--accent); }
+
 .search-row {
   display: flex;
   align-items: center;

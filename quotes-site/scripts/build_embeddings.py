@@ -1,7 +1,7 @@
 """Generate embeddings.json for the quotes site.
 
-Run:  python site/scripts/build_embeddings.py
-Outputs: site/embeddings.json  {quote, author, vector}[]
+Run:  python quotes-site/scripts/build_embeddings.py
+Outputs: quotes-site/quotes/embeddings.json  {quote, author, vector}[]
 """
 import csv
 import json
@@ -11,7 +11,7 @@ from sentence_transformers import SentenceTransformer
 
 ROOT = Path(__file__).resolve().parents[2]
 CSV_PATH = ROOT / "resources" / "quotes.csv"
-OUT_PATH = Path(__file__).resolve().parents[1] / "embeddings.json"
+OUT_PATH = Path(__file__).resolve().parents[1] / "quotes" / "embeddings.json"
 MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 
 
