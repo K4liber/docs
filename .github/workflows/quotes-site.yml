@@ -1,10 +1,11 @@
-name: Deploy quotes site to GitHub Pages
+name: Deploy pages site to GitHub Pages
 
 on:
   push:
     branches: [main]
     paths:
-      - "quotes-site/**"
+      - "pages/**"
+      - "memes/**"
       - "resources/quotes.csv"
   workflow_dispatch:
 
@@ -35,11 +36,19 @@ jobs:
         run: pip install sentence-transformers
 
       - name: Build embeddings
-        run: python quotes-site/scripts/build_embeddings.py
+        run: python pages/scripts/build_embeddings.py
+
+      - name: Assemble site
+        run: |
+          mkdir _site
+          cp -r pages/. _site/
+          mkdir -p _site/memes
+          cp memes/* _site/memes/
+          python pages/scripts/build_memes_manifest.py _site/memes
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: quotes-site
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4

@@ -1,7 +1,7 @@
 """Generate embeddings.json for the quotes site.
 
-Run:  python quotes-site/scripts/build_embeddings.py
-Outputs: quotes-site/quotes/embeddings.json  {quote, author, vector}[]
+Run:  python pages/scripts/build_embeddings.py
+Outputs: pages/quotes/embeddings.json  {quote, author, vector}[]
          vector = base64-encoded little-endian float32[384] (normalized)
 """
 import base64
