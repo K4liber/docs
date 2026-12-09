@@ -2,7 +2,9 @@
 
 Run:  python quotes-site/scripts/build_embeddings.py
 Outputs: quotes-site/quotes/embeddings.json  {quote, author, vector}[]
+         vector = base64-encoded little-endian float32[384] (normalized)
 """
+import base64
 import csv
 import json
 from pathlib import Path
@@ -28,10 +30,10 @@ def main() -> None:
     vectors = model.encode(
         [f'{r["quote"]} — {r["author"]}' for r in rows],
         normalize_embeddings=True,
-    ).tolist()
+    ).astype("<f4")  # little-endian float32, matches Float32Array in main.js
 
     data = [
-        {**r, "vector": v}
+        {**r, "vector": base64.b64encode(v.tobytes()).decode("ascii")}
         for r, v in zip(rows, vectors)
     ]
     OUT_PATH.write_text(json.dumps(data), encoding="utf-8")

@@ -1,4 +1,7 @@
-import { pipeline } from "https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2";
+import { pipeline, env } from "https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2";
+
+// The model comes from the CDN; skip probing ./models/ (4 avoidable 404s per load).
+env.allowLocalModels = false;
 
 const searchEl = document.getElementById("search");
 const statusEl = document.getElementById("status");
@@ -8,7 +11,13 @@ const cardTpl = document.getElementById("card");
 
 // ---------- data ----------
 const quotes = await fetch("./embeddings.json").then((r) => r.json());
-const vectors = quotes.map((q) => q.vector); // normalized, 384-dim
+
+// vectors are base64-encoded little-endian float32 (384-dim, normalized)
+function decodeVector(b64) {
+  const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+  return new Float32Array(bytes.buffer); // 1536 bytes = 384 floats
+}
+const vectors = quotes.map((q) => decodeVector(q.vector));
 
 // ---------- model ----------
 const extractor = await pipeline("feature-extraction", "Xenova/all-MiniLM-L6-v2", {
@@ -116,9 +125,9 @@ function renderPager() {
 
   mk("‹", page - 1, { disabled: page === 0 });
 
-  const window = 2; // pages shown around current
+  const WIN = 2; // pages shown around current (not `window`: that shadows the global)
   const range = new Set([0, pages - 1]);
-  for (let p = page - window; p <= page + window; p++) {
+  for (let p = page - WIN; p <= page + WIN; p++) {
     if (p >= 0 && p < pages) range.add(p);
   }
   const sorted = [...range].sort((a, b) => a - b);
