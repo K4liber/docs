@@ -1,6 +1,6 @@
-# Personal TODOs
+# Board
 
-## BOARD
+## IN PROGRESS
 
 ### 25. Buy presents for Christmas 2026 (up to ~50 PLN each)
 
@@ -46,10 +46,6 @@ I have multimedia from Potoczek chat from 2020-2024, but not from 2025.
 - [ ] Change the chain on my bike
 
 ### 9. Change the internet agreement to the new address
-
-### 27. [20271201-20271220] Buy presents for Christmas 2027
-
-- [ ] Choose present for my nephew: https://allegro.pl/oferta/porsche-911-gt3-mint-green-124-bburago-19055304372
 
 ## DONE
 
