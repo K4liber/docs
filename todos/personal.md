@@ -10,7 +10,7 @@
 
 - [x] Choose and buy a present for my brother
 
-https://allegro.pl/oferta/uchwyty-do-pompek-drewniane-paraletki-antyposlizgowa-podstawa-porecze-25-cm-17731740971
+https://allegro.pl/oferta/kfd-kreatyna-creatine-monohydrat-smak-truskawkowo-poziomkowy-500g-18158461800
 
 - [x] Choose and buy a present for my nephew
 
