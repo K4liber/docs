@@ -1,0 +1,108 @@
+:root {
+  --bg: #faf9f6;
+  --fg: #1a1a1a;
+  --muted: #6b6b6b;
+  --accent: #2563eb;
+  --card: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111213;
+    --fg: #e8e8e8;
+    --muted: #9a9a9a;
+    --accent: #60a5fa;
+    --card: #1c1d1f;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 3rem 1.25rem 4rem;
+}
+
+.back { margin: 0 0 1.5rem; font-size: 0.95rem; }
+.back a { color: var(--muted); text-decoration: none; }
+.back a:hover { color: var(--accent); }
+
+h1 { font-size: 2.2rem; margin: 0; }
+.subtitle { color: var(--muted); margin-top: 0.25rem; }
+
+/* Column show/hide toolbar: a button per column, filled while the column is visible. */
+.pager {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+}
+.pager button {
+  font-family: system-ui, sans-serif;
+  font-size: 0.85rem;
+  min-width: 2.1rem;
+  padding: 0.3rem 0.55rem;
+  border: 1px solid var(--muted);
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--fg);
+  cursor: pointer;
+}
+.pager button:hover { border-color: var(--accent); color: var(--accent); }
+.pager button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.pager .reset { margin-left: 0.75rem; font-style: italic; }
+
+/* The wrapper scrolls horizontally; cells keep a readable minimum width so
+   many-column tables overflow (scroll) instead of collapsing into slivers. */
+.table-wrap {
+  margin-top: 1rem;
+  overflow-x: auto;
+  background: var(--card);
+  border: 1px solid color-mix(in srgb, var(--muted) 30%, transparent);
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+th, td {
+  padding: 0.55rem 0.8rem;
+  text-align: left;
+  vertical-align: top;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  min-width: 9rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--muted) 25%, transparent);
+  border-right: 1px solid color-mix(in srgb, var(--muted) 15%, transparent);
+}
+th:last-child, td:last-child { border-right: 0; }
+tbody tr:last-child td { border-bottom: 0; }
+
+th {
+  font-family: system-ui, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+tbody tr:hover td { background: color-mix(in srgb, var(--accent) 7%, transparent); }
+td a { color: var(--accent); }
+
+.hidden { display: none; }
