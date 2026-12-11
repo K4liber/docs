@@ -8,12 +8,18 @@
     :root {
       --memes-bg: #2563eb;
       --quotes-bg: #f59e0b;
+      --books-bg: #4f46e5;
+      --health-bg: #047857;
+      --jokes-bg: #e11d48;
+      --papers-bg: #7c3aed;
+      --tables-quotes-bg: #c026d3;
+      --videos-bg: #c2410c;
+      --websites-bg: #0e7490;
       --label: #ffffff;
       --bg: #faf9f6;
       --fg: #1a1a1a;
       --muted: #6b6b6b;
       --accent: #2563eb;
-      --card: #ffffff;
     }
 
     @media (prefers-color-scheme: dark) {
@@ -22,7 +28,6 @@
         --fg: #e8e8e8;
         --muted: #9a9a9a;
         --accent: #60a5fa;
-        --card: #1c1d1f;
       }
     }
 
@@ -35,105 +40,99 @@
 
     main {
       min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
     }
 
-    .hero {
+    .grid {
+      flex: 1;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      min-height: 60vh;
+      grid-template-columns: repeat(var(--cols, 3), 1fr);
+      grid-template-rows: repeat(var(--rows, 3), 1fr);
+      grid-auto-flow: dense;
+      gap: 0.75rem;
+      padding: 0.75rem;
+      background: var(--bg);
     }
 
-    .tile {
+    .grid > a {
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--label);
-      font-size: clamp(2rem, 6vw, 4rem);
+      padding: 1rem;
+      font-size: clamp(1.1rem, 2.5vw, 2rem);
       text-decoration: none;
       text-transform: lowercase;
     }
 
+    .tile { color: var(--label); }
     .tile--memes { background: var(--memes-bg); }
     .tile--quotes { background: var(--quotes-bg); }
+    .tile--books { background: var(--books-bg); }
+    .tile--health { background: var(--health-bg); }
+    .tile--jokes { background: var(--jokes-bg); }
+    .tile--papers { background: var(--papers-bg); }
+    .tile--tables-quotes { background: var(--tables-quotes-bg); }
+    .tile--videos { background: var(--videos-bg); }
+    .tile--websites { background: var(--websites-bg); }
 
-    .tables {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      padding: 1.5rem 1.5rem 2rem;
-      background: var(--bg);
-      color: var(--fg);
+    .grid > a:hover,
+    .grid > a:focus-visible {
+      filter: brightness(1.1);
     }
 
-    .tables h2 {
-      margin: 0 0 0.9rem;
-      font-size: 0.9rem;
-      font-weight: normal;
-      letter-spacing: 0.05em;
-      text-transform: lowercase;
-      color: var(--muted);
-    }
-
-    .tables-grid {
-      flex: 1;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
-      gap: 0.75rem;
-    }
-
-    .card {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 6rem;
-      padding: 1.25rem 1rem;
-      background: var(--card);
-      color: var(--fg);
-      font-size: clamp(1.1rem, 1.6vw, 1.6rem);
-      text-align: center;
-      text-decoration: none;
-      text-transform: lowercase;
-      border: 1px solid color-mix(in srgb, var(--muted) 30%, transparent);
-      border-radius: 10px;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
-      transition: border-color 0.15s, color 0.15s;
-    }
-
-    .card:hover,
-    .card:focus-visible {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    @media (max-width: 640px) {
-      .hero {
-        grid-template-columns: 1fr;
-        grid-template-rows: 1fr 1fr;
-      }
-    }
+    .span-col { grid-column: span 2; }
+    .span-row { grid-row: span 2; }
   </style>
 </head>
 <body>
   <main>
-    <nav class="hero" aria-label="Featured">
+    <nav class="grid" aria-label="Sections">
       <a class="tile tile--memes" href="memes/">memes</a>
       <a class="tile tile--quotes" href="quotes/">quotes</a>
+      <a class="tile tile--books" href="tables/?file=books">books</a>
+      <a class="tile tile--health" href="tables/?file=good_health_habits">good health habits</a>
+      <a class="tile tile--jokes" href="tables/?file=jokes">jokes</a>
+      <a class="tile tile--papers" href="tables/?file=papers">papers</a>
+      <a class="tile tile--tables-quotes" href="tables/?file=quotes">quotes</a>
+      <a class="tile tile--videos" href="tables/?file=videos">videos</a>
+      <a class="tile tile--websites" href="tables/?file=websites">websites</a>
     </nav>
-
-    <section class="tables" aria-labelledby="tables-title">
-      <h2 id="tables-title">tables</h2>
-      <div class="tables-grid">
-        <a class="card" href="tables/?file=books">books</a>
-        <a class="card" href="tables/?file=good_health_habits">good health habits</a>
-        <a class="card" href="tables/?file=jokes">jokes</a>
-        <a class="card" href="tables/?file=papers">papers</a>
-        <a class="card" href="tables/?file=quotes">quotes</a>
-        <a class="card" href="tables/?file=videos">videos</a>
-        <a class="card" href="tables/?file=websites">websites</a>
-      </div>
-    </section>
   </main>
+  <script>
+    function computeGrid(N, W, H) {
+      let best = null;
+      for (let cols = 1; cols <= N; cols++) {
+        const rows = Math.ceil(N / cols);
+        const empty = cols * rows - N;
+        const dist = Math.abs(Math.log2((W / cols) / (H / rows)));
+        const score = empty + dist + (cols === rows ? -0.25 : 0);
+        if (!best || score < best.score) best = { cols, rows, empty, score };
+      }
+      return best;
+    }
+
+    function applyGrid() {
+      const grid = document.querySelector('.grid');
+      const tiles = grid.querySelectorAll('a');
+      const N = tiles.length;
+      const { cols, rows, empty } = computeGrid(N, window.innerWidth, window.innerHeight);
+      grid.style.setProperty('--cols', cols);
+      grid.style.setProperty('--rows', rows);
+      const spanClass = window.innerWidth >= window.innerHeight ? 'span-col' : 'span-row';
+      tiles.forEach((tile, i) => {
+        tile.classList.remove('span-col', 'span-row');
+        if (i < empty) tile.classList.add(spanClass);
+      });
+    }
+
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(applyGrid, 150);
+    });
+    applyGrid();
+  </script>
 </body>
 </html>
