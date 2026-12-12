@@ -4,9 +4,11 @@ Run:  python pages/scripts/build_tables.py
 Outputs: pages/tables/data/<csv-stem>.json  {"name", "columns", "count", "rows"}[]
          rows = list of row arrays (cell order matches "columns")
 
-Every *.csv in resources/ becomes a table, so a new CSV only needs to be
-dropped in and linked from pages/index.html. Cells are kept verbatim
-(embedded newlines included); the csv module handles quoting and CRLF.
+Every *.csv in resources/ becomes a table (except stems listed in
+EXCLUDED_STEMS, which are rendered by their own page), so a new CSV only
+needs to be dropped in and linked from pages/index.html. Cells are kept
+verbatim (embedded newlines included); the csv module handles quoting
+and CRLF.
 """
 
 import csv
@@ -16,6 +18,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 CSV_DIR = ROOT / "resources"
 OUT_DIR = Path(__file__).resolve().parents[1] / "tables" / "data"
+# CSV stems that are rendered by their own page and must not become tables.
+EXCLUDED_STEMS = {"contemplations"}
 
 
 def read_table(path: Path) -> dict:
@@ -36,11 +40,13 @@ def read_table(path: Path) -> dict:
 
 
 def main() -> None:
-    csv_paths = sorted(CSV_DIR.glob("*.csv"))
+    csv_paths = sorted(p for p in CSV_DIR.glob("*.csv") if p.stem not in EXCLUDED_STEMS)
     if not csv_paths:
         raise SystemExit(f"error: no CSV files found in {CSV_DIR}")
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
+    for stem in EXCLUDED_STEMS:  # drop any stale output from before the exclusion
+        (OUT_DIR / f"{stem}.json").unlink(missing_ok=True)
     for path in csv_paths:
         table = read_table(path)
         out = OUT_DIR / f"{path.stem}.json"

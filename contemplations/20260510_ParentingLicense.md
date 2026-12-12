@@ -1,0 +1,3 @@
+# Parenting license
+
+How to raise fertility rate? You just make it illegal to have babies ... Imagine, you need a special license to make babies. And after passing exams it is really a waste to not actually have some. 'Do you have a parent license?' 'No? Sounds good for me, I am only interested in one night stand.' But if you make it, you are saying that you are interested in being a father. We have licenses for driving, fishing, being Ordained Minister. Doesnt the parenting holds more responsibility then the listed ones? You don't have a license for having children - you need to make an abortion. The father does not have it - abortion as well.

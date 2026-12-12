@@ -6,6 +6,7 @@ on:
     paths:
       - "pages/**"
       - "memes/**"
+      - "contemplations/**"
       - "resources/**"
   workflow_dispatch:
 
@@ -48,6 +49,9 @@ jobs:
           mkdir -p _site/memes
           cp memes/* _site/memes/
           python pages/scripts/build_memes_manifest.py _site/memes
+          mkdir -p _site/contemplations
+          cp contemplations/* _site/contemplations/
+          python pages/scripts/build_contemplations_manifest.py _site/contemplations
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
