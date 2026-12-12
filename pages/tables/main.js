@@ -4,6 +4,13 @@
 // arrows in every header.
 // The wide-table requirement is met two ways: the wrapper scrolls horizontally
 // and any column can be toggled off to narrow the table to what matters.
+//
+// The quotes table additionally gets a semantic search bar: the browser runs
+// a small sentence-transformer (transformers.js, lazy-loaded from a CDN) on
+// the query and compares it with pre-computed embeddings of every quote
+// (./data/quotes.embeddings.json, built by pages/scripts/build_embeddings.py).
+// The cosine similarity becomes a regular "similarity" column, so it can be
+// sorted with the same header arrows as any other column.
 
 const $ = (id) => document.getElementById(id);
 
@@ -108,7 +115,8 @@ const SORT_DIRECTIONS = [
 // toggle them without re-querying the DOM. Every header carries one sort
 // arrow per direction; clicking one re-orders the existing row nodes (so the
 // toolbar's cell references stay valid) and moves the sort marker to that
-// column.
+// column. The sort function and a way back to the data order are returned
+// too, so the semantic search can drive the table like a header click does.
 function renderTable(data) {
   const table = document.createElement("table");
   const thead = document.createElement("thead");
@@ -133,6 +141,19 @@ function renderTable(data) {
         button.setAttribute("aria-pressed", String(active));
       });
     });
+  };
+
+  // Undoes any sorting: re-appends the rows in data order and clears the
+  // sort marker.
+  const restoreOrder = () => {
+    for (const tr of trs) tbody.appendChild(tr);
+    for (const th of headRow.children) {
+      th.removeAttribute("aria-sort");
+      th.querySelectorAll(".sort").forEach((button) => {
+        button.classList.toggle("active", false);
+        button.setAttribute("aria-pressed", "false");
+      });
+    }
   };
 
   data.columns.forEach((name, i) => {
@@ -170,7 +191,7 @@ function renderTable(data) {
   thead.appendChild(headRow);
   table.append(thead, tbody);
   wrapEl.replaceChildren(table);
-  return columnCells;
+  return { columnCells, sortBy, restoreOrder };
 }
 
 function renderToolbar(columns, columnCells) {
@@ -211,6 +232,133 @@ function renderToolbar(columns, columnCells) {
   update();
 }
 
+// ---- Semantic search (quotes table only) ----------------------------------
+// Every quote was embedded at deploy time with all-MiniLM-L6-v2 (see
+// pages/scripts/build_embeddings.py). The browser runs the same model on the
+// query through transformers.js (lazy-loaded from a CDN, so no other table
+// pays for it) and the cosine similarity becomes the value of a regular
+// column: plain decimals, so the usual typing and sort arrows apply.
+const SIMILARITY_COLUMN = "similarity";
+const SEARCH_DEBOUNCE_MS = 250;
+
+// Rows are matched to their embeddings by text rather than by position: the
+// table and the embeddings file come from the same CSV but are built separately.
+function normalizeQuote(text) {
+  return text.trim().replace(/^["'“”‘’]+|["'“”‘’]+$/g, "").replace(/\s+/g, " ");
+}
+
+// Embeddings are base64 little-endian float32 (384 values = 1536 bytes),
+// already normalized to unit length, so cosine similarity is a dot product.
+function decodeVector(base64) {
+  const bytes = Uint8Array.from(atob(base64), (c) => c.charCodeAt(0));
+  return new Float32Array(bytes.buffer);
+}
+
+function dotProduct(a, b) {
+  let dot = 0;
+  for (let i = 0; i < a.length; i++) dot += a[i] * b[i];
+  return dot;
+}
+
+// Appends the (still empty) similarity column to the data before rendering,
+// and reveals the search bar that will fill it.
+function addSimilarityColumn(data) {
+  $("search-row").hidden = false;
+  data.columns.push(SIMILARITY_COLUMN);
+  data.rows.forEach((row) => row.push(""));
+}
+
+// Loads the embeddings and the model, then ranks the table on every query.
+// Failures only disable the search: the table itself is already on screen.
+async function startSemanticSearch(data, { columnCells, sortBy, restoreOrder }) {
+  const searchEl = $("search");
+  const modelStatusEl = $("model-status");
+  const quoteIndex = data.columns.indexOf("quote");
+  const simIndex = data.columns.indexOf(SIMILARITY_COLUMN);
+  // cells[0] is the <th>, so row r lives at cells[r + 1].
+  const cells = columnCells[simIndex];
+
+  try {
+    const [embeddingsResponse, { pipeline, env }] = await Promise.all([
+      fetch("./data/quotes.embeddings.json", { cache: "no-store" }),
+      import("https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2"),
+    ]);
+    if (!embeddingsResponse.ok) throw new Error(`HTTP ${embeddingsResponse.status}`);
+    const embeddings = await embeddingsResponse.json();
+    const vectors = new Map();
+    for (const entry of embeddings) {
+      vectors.set(normalizeQuote(entry.quote), decodeVector(entry.vector));
+    }
+
+    // transformers.js would otherwise look for ./models/ first and log 404s.
+    env.allowLocalModels = false;
+    const extractor = await pipeline("feature-extraction", "Xenova/all-MiniLM-L6-v2", {
+      quantized: true,
+    });
+
+    const rowVectors = data.rows.map((row) => vectors.get(normalizeQuote(row[quoteIndex])) || null);
+    const matched = rowVectors.filter(Boolean).length;
+    const ready = () => {
+      const missing = rowVectors.length - matched;
+      modelStatusEl.textContent = missing
+        ? `${matched} of ${rowVectors.length} quotes ready`
+        : `${matched} quotes ready`;
+    };
+
+    searchEl.disabled = false;
+    ready();
+    searchEl.focus();
+
+    const clearScores = () => {
+      data.rows.forEach((row, r) => {
+        row[simIndex] = "";
+        cells[r + 1].textContent = "";
+      });
+      restoreOrder();
+    };
+
+    let timer = null;
+    let run = 0;
+    const search = async () => {
+      const query = searchEl.value.trim();
+      const current = ++run;
+      if (query === "") {
+        clearScores();
+        ready();
+        return;
+      }
+      modelStatusEl.textContent = "searching…";
+      try {
+        const output = await extractor(query, { pooling: "mean", normalize: true });
+        if (current !== run) return; // a newer query superseded this one
+        const queryVector = output.data;
+        // Pure semantic cosine. The former standalone quotes page blended in
+        // a keyword score; that was dropped on purpose so the column shows
+        // one interpretable number.
+        data.rows.forEach((row, r) => {
+          const vector = rowVectors[r];
+          const score = vector ? dotProduct(vector, queryVector).toFixed(4) : "";
+          row[simIndex] = score;
+          cells[r + 1].textContent = score;
+        });
+        sortBy(simIndex, SORT_DIRECTIONS[1]);
+        ready();
+      } catch (error) {
+        console.error(error);
+        modelStatusEl.textContent = "search failed";
+      }
+    };
+
+    searchEl.addEventListener("input", () => {
+      clearTimeout(timer);
+      timer = setTimeout(search, SEARCH_DEBOUNCE_MS);
+    });
+  } catch (error) {
+    console.error(error);
+    modelStatusEl.textContent = "search unavailable";
+  }
+}
+
 const file = new URLSearchParams(location.search).get("file");
 
 if (!file) {
@@ -225,8 +373,21 @@ if (!file) {
 
     document.title = label(data.name);
     $("title").textContent = label(data.name);
-    setStatus(`${data.count} rows · click a column button to hide it · click a header arrow to sort`);
-    renderToolbar(data.columns, renderTable(data));
+
+    // Only the quotes table has semantic search. Its column is appended
+    // before rendering so the header arrows and the toolbar come for free.
+    const semantic = file === "quotes" && data.columns.includes("quote");
+    if (semantic) addSimilarityColumn(data);
+
+    setStatus(
+      `${data.count} rows · click a column button to hide it · click a header arrow to sort` +
+        (semantic ? " · type in the search box to rank by meaning" : ""),
+    );
+
+    const { columnCells, sortBy, restoreOrder } = renderTable(data);
+    renderToolbar(data.columns, columnCells);
+
+    if (semantic) startSemanticSearch(data, { columnCells, sortBy, restoreOrder });
   } catch (error) {
     console.error(error);
     setStatus("table not found");

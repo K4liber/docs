@@ -1,7 +1,7 @@
-"""Generate embeddings.json for the quotes site.
+"""Generate quotes.embeddings.json for the quotes table (pages/tables).
 
 Run:  python pages/scripts/build_embeddings.py
-Outputs: pages/quotes/embeddings.json  {quote, author, vector}[]
+Outputs: pages/tables/data/quotes.embeddings.json  {quote, author, vector}[]
          vector = base64-encoded little-endian float32[384] (normalized)
 """
 import base64
@@ -13,7 +13,8 @@ from sentence_transformers import SentenceTransformer
 
 ROOT = Path(__file__).resolve().parents[2]
 CSV_PATH = ROOT / "resources" / "quotes.csv"
-OUT_PATH = Path(__file__).resolve().parents[1] / "quotes" / "embeddings.json"
+# Dotted name so the tables page never lists it as a table (it only loads ?file=<stem>).
+OUT_PATH = Path(__file__).resolve().parents[1] / "tables" / "data" / "quotes.embeddings.json"
 MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 
 
@@ -36,6 +37,7 @@ def main() -> None:
         {**r, "vector": base64.b64encode(v.tobytes()).decode("ascii")}
         for r, v in zip(rows, vectors)
     ]
+    OUT_PATH.parent.mkdir(parents=True, exist_ok=True)  # CI runs this before build_tables.py
     OUT_PATH.write_text(json.dumps(data), encoding="utf-8")
     print(f"Wrote {len(data)} embeddings to {OUT_PATH}")
 
