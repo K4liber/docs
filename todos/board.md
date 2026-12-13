@@ -2,6 +2,8 @@
 
 ## IN PROGRESS
 
+### 27. Decide what to do in New Year Eve 2026/27
+
 ### 25. Buy presents for Christmas 2026 (up to ~50 PLN each)
 
 - [x] Choose and buy presents for my mom & Adam
