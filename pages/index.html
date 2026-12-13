@@ -6,14 +6,15 @@
   <title>Home</title>
   <style>
     :root {
-      /* Progress Pride flag, in flag order. White, pink and light blue are
-         omitted: white labels fail WCAG AA on them and the tiles blend into the page. */
+      /* Progress Pride flag, in flag order. White and light blue are
+         omitted: white labels fail WCAG AA on them and the white tile blends into the page. */
       --memes-bg: #e40303; /* red */
       --contemplations-bg: #ff8c00; /* orange */
       --books-bg: #ffed00; /* yellow */
       --health-bg: #008026; /* green */
       --papers-bg: #004dff; /* blue */
       --tables-quotes-bg: #750787; /* violet */
+      --about-bg: #ffafc8; /* pink */
       --videos-bg: #613915; /* brown */
       --websites-bg: #000000; /* black */
       --label: #ffffff;
@@ -69,12 +70,13 @@
 
     .tile { color: var(--label); }
     .tile--memes { background: var(--memes-bg); }
-    /* dark label: white fails WCAG AA on orange and yellow */
+    /* dark label: white fails WCAG AA on orange, yellow and pink */
     .tile--contemplations { background: var(--contemplations-bg); color: #1a1a1a; }
     .tile--books { background: var(--books-bg); color: #1a1a1a; }
     .tile--health { background: var(--health-bg); }
     .tile--papers { background: var(--papers-bg); }
     .tile--tables-quotes { background: var(--tables-quotes-bg); }
+    .tile--about { background: var(--about-bg); color: #1a1a1a; }
     .tile--videos { background: var(--videos-bg); }
     .tile--websites { background: var(--websites-bg); }
 
@@ -98,6 +100,7 @@
       <a class="tile tile--tables-quotes" href="tables/?file=quotes">quotes</a>
       <a class="tile tile--videos" href="tables/?file=videos">videos</a>
       <a class="tile tile--websites" href="tables/?file=websites">websites</a>
+      <a class="tile tile--about" href="about/">about</a>
     </nav>
   </main>
   <script>

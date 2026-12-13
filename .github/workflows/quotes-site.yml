@@ -8,8 +8,7 @@ on:
       - "memes/**"
       - "contemplations/**"
       - "resources/**"
-  workflow_dispatch:
-
+      - "README.md"
 permissions:
   contents: read
   pages: write
@@ -52,7 +51,7 @@ jobs:
           mkdir -p _site/contemplations
           cp contemplations/* _site/contemplations/
           python pages/scripts/build_contemplations_manifest.py _site/contemplations
-
+          python pages/scripts/build_about.py README.md _site/about
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
