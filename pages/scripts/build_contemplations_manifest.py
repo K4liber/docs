@@ -2,7 +2,8 @@
 """Build manifest.json for a directory of contemplation markdown files.
 
 Each file is named ``YYYYMMDD_Title.md``.  The manifest lists every file
-newest-first and is consumed by ``pages/contemplations/main.js``.
+newest-first, with its body already rendered to HTML, and is consumed by
+``pages/contemplations/main.js``, which expands a contemplation in place.
 
 In the deployed site this script runs on ``_site/contemplations``, which also
 holds the page's own ``index.html``, ``main.js``, ``style.css`` and a previous
@@ -17,11 +18,17 @@ import re
 import sys
 from pathlib import Path
 
+from markdown_to_html import blocks, split_heading
+
 NAME_RE = re.compile(r"^(\d{8})[_-](.+)\.md$", re.IGNORECASE)
 
 
-def parse(path: Path) -> tuple[str, str] | None:
-    """Return ``(iso_date, title)`` for ``path`` or ``None`` if misnamed."""
+def parse(path: Path) -> tuple[str, str, str] | None:
+    """Return ``(iso_date, title, html)`` for ``path`` or ``None`` if misnamed.
+
+    The title is the file's first ``# `` heading, as on GitHub; without one it
+    falls back to the camel-case split of the file name.
+    """
     match = NAME_RE.match(path.name)
     if match is None:
         return None
@@ -32,14 +39,13 @@ def parse(path: Path) -> tuple[str, str] | None:
     except ValueError:
         return None
     try:
-        first_line = path.read_text(encoding="utf-8").splitlines()[0]
-    except (OSError, UnicodeDecodeError, IndexError):
-        first_line = ""
-    if first_line.startswith("# "):
-        title = first_line[2:].strip()
-    else:
+        lines = path.read_text(encoding="utf-8").splitlines()
+    except (OSError, UnicodeDecodeError):
+        lines = []
+    title, body = split_heading(lines)
+    if title is None:
         title = split_camel_case(stem)
-    return iso_date, title
+    return iso_date, title, "\n".join(blocks(body))
 
 
 def split_camel_case(stem: str) -> str:
@@ -63,7 +69,8 @@ def build_manifest(directory: Path) -> list[dict[str, str]]:
                 file=sys.stderr,
             )
             continue
-        manifest.append({"file": path.name, "date": parsed[0], "title": parsed[1]})
+        iso_date, title, body_html = parsed
+        manifest.append({"file": path.name, "date": iso_date, "title": title, "html": body_html})
     manifest.sort(key=lambda e: (e["date"], e["file"]), reverse=True)
     return manifest
 
