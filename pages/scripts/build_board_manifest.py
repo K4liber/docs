@@ -53,32 +53,36 @@ def parse_todo(heading: str) -> tuple[str | None, list[str], str]:
 
 def render_body(lines: list[str]) -> str:
     """Render a todo's body to HTML: its description, then its checklist."""
-    first = next((i for i, line in enumerate(lines) if TASK_RE.match(line)), None)
-    if first is None:
-        return "\n".join(blocks(lines))
-
+    description: list[str] = []
     # (done, text, note lines): the lines after an item, up to the next one, are its note
     items: list[tuple[bool, str, list[str]]] = []
-    for line in lines[first:]:
-        task = TASK_RE.match(line)
+    fenced = False
+    for line in lines:
+        if line.startswith("```"):
+            fenced = not fenced
+        task = None if fenced else TASK_RE.match(line)
         if task:
             items.append((task["mark"] != " ", task["text"], []))
-        elif line.strip() or items[-1][2]:
-            items[-1][2].append(line)
+        elif items:
+            if line.strip() or items[-1][2]:
+                items[-1][2].append(line)
+        else:
+            description.append(line)
 
-    out = blocks(lines[:first])
-    out.append('<ul class="tasks">')
-    for done, text, note in items:
-        out.append(
-            '<li class="task task--{}"><input type="checkbox" disabled{}>'
-            '<span class="task-text">{}</span>'.format(
-                "done" if done else "todo", " checked" if done else "", inline(text)
+    out = blocks(description)
+    if items:
+        out.append('<ul class="tasks">')
+        for done, text, note in items:
+            out.append(
+                '<li class="task task--{}"><input type="checkbox" disabled{}>'
+                '<span class="task-text">{}</span>'.format(
+                    "done" if done else "todo", " checked" if done else "", inline(text)
+                )
             )
-        )
-        if any(line.strip() for line in note):
-            out.append(f'<div class="task-note">{"".join(blocks(note))}</div>')
-        out.append("</li>")
-    out.append("</ul>")
+            if any(line.strip() for line in note):
+                out.append(f'<div class="task-note">{"".join(blocks(note))}</div>')
+            out.append("</li>")
+        out.append("</ul>")
     return "\n".join(out)
 
 

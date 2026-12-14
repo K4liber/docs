@@ -4,7 +4,8 @@
 Each file is named ``YYYYMMDD_Title.md`` for a document dated to a day, or
 ``YYYYMM-YYYYMM_title.md`` for one that spans months, ``xxx`` standing in for
 the end while it is still running.  The manifest lists every file
-newest-first, with its body already rendered to HTML, and is consumed by
+newest-first, a period by where it ends and one still running before them
+all, with its body already rendered to HTML, and is consumed by
 ``pages/shared/documents.js``, which expands a document in place.
 
 In the deployed site this script runs on ``_site/<section>``, which also
@@ -92,7 +93,8 @@ def build_manifest(directory: Path) -> list[dict[str, str | None]]:
             )
             continue
         manifest.append(entry)
-    manifest.sort(key=lambda e: (e["date"], e["file"]), reverse=True)
+    # newest first: a period by where it ends, one that is still running before them all
+    manifest.sort(key=lambda e: (e.get("end") is None, e.get("end") or "", e["date"], e["file"]), reverse=True)
     return manifest
 
 

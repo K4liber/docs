@@ -86,16 +86,16 @@ main { max-width: 1100px; }
   border-left-color: var(--column);
 }
 
+/* The number and tags are followed by a space in the markup, so that the tile's
+   name reads as one sentence; these only make them recede next to the title. */
 .todo-title { overflow-wrap: anywhere; }
 .todo-id {
-  margin-right: 0.35em;
   color: var(--muted);
   font-family: system-ui, sans-serif;
   font-size: 0.8em;
 }
 .tag {
   display: inline-block;
-  margin-right: 0.35em;
   padding: 0 0.4em;
   border: 1px solid color-mix(in srgb, var(--muted) 50%, transparent);
   border-radius: 4px;
@@ -105,7 +105,9 @@ main { max-width: 1100px; }
   vertical-align: 0.1em;
 }
 
-/* Sub-tasks are read off the markdown: the boxes show a state and never change. */
+/* Sub-tasks are read off the markdown: the boxes show a state and never change.
+   The tick is drawn with borders rather than written as text, so that it is
+   not read out before every completed sub-task. */
 .document-body .tasks { list-style: none; padding-left: 0; }
 .task {
   display: grid;
@@ -125,7 +127,16 @@ main { max-width: 1100px; }
   place-content: center;
 }
 .task input:checked { background: var(--accent); border-color: var(--accent); }
-.task input:checked::before { content: "✓"; color: #ffffff; font: 700 0.75rem/1 system-ui, sans-serif; }
+.task input:checked::before {
+  content: "";
+  width: 0.55rem;
+  height: 0.3rem;
+  margin-top: -0.15rem;
+  border: 2px solid #ffffff;
+  border-top: 0;
+  border-right: 0;
+  transform: rotate(-45deg);
+}
 .task--done > .task-text { color: var(--muted); text-decoration: line-through; }
 .task-note { grid-column: 2; }
 .task-note > :first-child { margin-top: 0.25rem; }

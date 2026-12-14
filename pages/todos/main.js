@@ -23,17 +23,18 @@ try {
 function renderTodo(todo, column, index) {
   const title = document.createElement("span");
   title.className = "todo-title";
+  // the parts are separated by spaces, so that the tile is read as "25. Buy presents …"
   if (todo.id !== null) {
     const number = document.createElement("span");
     number.className = "todo-id";
     number.textContent = `${todo.id}.`;
-    title.appendChild(number);
+    title.append(number, " ");
   }
   for (const tag of todo.tags) {
     const chip = document.createElement("span");
     chip.className = "tag";
     chip.textContent = tag;
-    title.appendChild(chip);
+    title.append(chip, " ");
   }
   title.appendChild(document.createTextNode(todo.title));
   // todos are numbered across the whole board; one without a number goes by its column and place

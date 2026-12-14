@@ -4,6 +4,8 @@
 
 ### 27. Decide what to do in New Year Eve 2026/27
 
+I will probably just stay in Potoczek. But maybe the plan will change, I am open for alternatives.
+
 ### 25. Buy presents for Christmas 2026 (up to ~50 PLN each)
 
 - [x] Choose and buy presents for my mom & Adam
