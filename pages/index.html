@@ -7,22 +7,20 @@
   <title><!-- @title --></title>
   <style>
     :root {
-      /* Progress Pride flag, in flag order. White is omitted: white labels
-         fail WCAG AA on it and the white tile blends into the page. */
+      /* Progress Pride flag, in flag order. */
       --memes-bg: #e40303; /* red */
       --contemplations-bg: #ff8c00; /* orange */
       --books-bg: #ffed00; /* yellow */
       --health-bg: #008026; /* green */
       --papers-bg: #004dff; /* blue */
       --tables-quotes-bg: #750787; /* violet */
+      --jobs-bg: #ffffff; /* white */
       --about-bg: #ffafc8; /* pink */
-      --jobs-bg: #74d7ee; /* light blue */
+      --side-projects-bg: #74d7ee; /* light blue */
       --videos-bg: #613915; /* brown */
       --websites-bg: #000000; /* black */
-      /* The flag has no colour left for these: they are stripes of the rainbow
-         flag's original eight, dropped when it became six. */
-      --todos-bg: #00c0c0; /* turquoise */
-      --side-projects-bg: #400098; /* indigo */
+      /* The flag has eleven colours for twelve tiles: todos shares the red. */
+      --todos-bg: #e40303;
       --label: #ffffff;
       --bg: #faf9f6;
       --fg: #1a1a1a;
@@ -76,18 +74,26 @@
 
     .tile { color: var(--label); }
     .tile--memes { background: var(--memes-bg); }
-    /* dark label: white fails WCAG AA on orange, yellow, pink, light blue and turquoise */
+    /* dark label: white fails WCAG AA on orange, yellow, pink and light blue */
     .tile--contemplations { background: var(--contemplations-bg); color: #1a1a1a; }
     .tile--books { background: var(--books-bg); color: #1a1a1a; }
     .tile--health { background: var(--health-bg); }
     .tile--papers { background: var(--papers-bg); }
     .tile--tables-quotes { background: var(--tables-quotes-bg); }
     .tile--about { background: var(--about-bg); color: #1a1a1a; }
-    .tile--jobs { background: var(--jobs-bg); color: #1a1a1a; }
-    .tile--side-projects { background: var(--side-projects-bg); }
-    .tile--todos { background: var(--todos-bg); color: #1a1a1a; }
+    .tile--jobs { background: var(--jobs-bg); }
+    .tile--side-projects { background: var(--side-projects-bg); color: #1a1a1a; }
+    .tile--todos { background: var(--todos-bg); }
     .tile--videos { background: var(--videos-bg); }
     .tile--websites { background: var(--websites-bg); }
+    /* White is next to the page's own colour and cannot brighten any further on
+       hover: a white tile takes a dark label, as above, and answers the pointer with an outline. */
+    .tile--white {
+      color: #1a1a1a;
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, #1a1a1a 25%, transparent);
+    }
+    .grid > .tile--white:hover,
+    .grid > .tile--white:focus-visible { box-shadow: inset 0 0 0 3px #1a1a1a; }
 
     .grid > a:hover,
     .grid > a:focus-visible {
@@ -101,6 +107,8 @@
 <body>
   <main>
     <nav class="grid" aria-label="Sections">
+      <!-- first, so that it is always the top-left tile -->
+      <a class="tile tile--about" href="about/">about</a>
       <a class="tile tile--memes" href="memes/">memes</a>
       <a class="tile tile--contemplations" href="contemplations/">contemplations</a>
       <a class="tile tile--books" href="tables/?file=books">books</a>
@@ -109,23 +117,24 @@
       <a class="tile tile--tables-quotes" href="tables/?file=quotes">quotes</a>
       <a class="tile tile--videos" href="tables/?file=videos">videos</a>
       <a class="tile tile--websites" href="tables/?file=websites">websites</a>
-      <a class="tile tile--jobs" href="jobs/">jobs</a>
+      <a class="tile tile--white tile--jobs" href="jobs/">jobs</a>
       <a class="tile tile--side-projects" href="side-projects/">side projects</a>
       <!-- placeholder: gets href="todos/" once the page exists -->
       <a class="tile tile--todos">todos</a>
-      <a class="tile tile--about" href="about/">about</a>
     </nav>
   </main>
   <script>
+    // Fewest empty cells and the squarest grid win, turned to follow the screen:
+    // 12 tiles make 4 columns by 3 rows on a PC and 3 by 4 on a phone.
     function computeGrid(N, W, H) {
       let best = null;
       for (let cols = 1; cols <= N; cols++) {
         const rows = Math.ceil(N / cols);
         const empty = cols * rows - N;
-        const dist = Math.abs(Math.log2((W / cols) / (H / rows)));
-        const score = empty + dist + (cols === rows ? -0.25 : 0);
+        const score = empty + Math.abs(Math.log2(cols / rows));
         if (!best || score < best.score) best = { cols, rows, empty, score };
       }
+      if ((W < H) !== (best.cols < best.rows)) best = { ...best, cols: best.rows, rows: best.cols };
       return best;
     }
 
