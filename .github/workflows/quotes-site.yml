@@ -9,6 +9,7 @@ on:
       - "contemplations/**"
       - "jobs/**"
       - "side-projects/**"
+      - "todos/**"
       - "resources/**"
       - "README.md"
 permissions:
@@ -56,6 +57,9 @@ jobs:
             cp $section/* _site/$section/
             python pages/scripts/build_documents_manifest.py _site/$section
           done
+          mkdir -p _site/todos
+          cp todos/* _site/todos/
+          python pages/scripts/build_board_manifest.py _site/todos
           python pages/scripts/build_about.py README.md _site/about _site/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

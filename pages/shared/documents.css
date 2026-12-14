@@ -96,6 +96,9 @@ h1 { font-size: 2.2rem; margin: 0; }
 .chevron { color: var(--muted); }
 .document-toggle[aria-expanded="true"] .chevron { transform: rotate(90deg); }
 
+/* A card without a body has nothing to expand: only its title, laid out like a toggle. */
+.document-title { padding: 0.9rem 1.1rem; }
+
 .document-body {
   padding: 0 1.1rem 1.1rem;
   border-top: 1px solid color-mix(in srgb, var(--muted) 30%, transparent);

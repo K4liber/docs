@@ -1,0 +1,133 @@
+/* The board needs more width than a listing of documents. */
+main { max-width: 1100px; }
+
+/* Each column has a colour of its own, set on its class and used wherever the
+   column shows up: the button that shows or hides it, its header, the edge of
+   its tiles.  Blue, orange and green are the flag's; abandoned is a muted grey.
+   --on-column is the label colour that passes WCAG AA on the column. */
+:where(.column, .pager button) {
+  --column: var(--accent);
+  --on-column: #ffffff;
+}
+.column--backlog { --column: #004dff; }
+.column--in-progress { --column: #ff8c00; --on-column: #1a1a1a; }
+.column--done { --column: #008026; }
+.column--abandoned { --column: #6b6b6b; }
+
+/* Column show/hide toolbar: a button per column, filled while the column is visible. */
+.pager {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+}
+.pager button {
+  font-family: system-ui, sans-serif;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  min-width: 2.1rem;
+  padding: 0.3rem 0.55rem;
+  border: 1px solid var(--muted);
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--fg);
+  cursor: pointer;
+}
+.pager button:hover { border-color: var(--column); }
+.pager button.active { background: var(--column); border-color: var(--column); color: var(--on-column); }
+.pager .reset { margin-left: 0.75rem; font-style: italic; }
+.pager .reset:hover { border-color: var(--accent); color: var(--accent); }
+
+/* As many columns side by side as fit at a readable width; the rest wrap below. */
+.board {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+  align-items: start;
+}
+
+.column {
+  padding: 0.75rem;
+  background: color-mix(in srgb, var(--column) 5%, transparent);
+  border: 1px solid color-mix(in srgb, var(--column) 35%, transparent);
+  border-radius: 10px;
+}
+
+.column-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.15rem 0.25rem 0.75rem;
+}
+.column-name {
+  margin: 0;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: var(--column);
+  color: var(--on-column);
+  font-family: system-ui, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+.column-count {
+  color: var(--muted);
+  font-family: system-ui, sans-serif;
+  font-size: 0.8rem;
+}
+
+/* A todo is an expandable card that carries its column's colour on its edge. */
+.column .document { border-left: 3px solid var(--column); }
+.column .document:has(.document-toggle:hover) {
+  border-color: color-mix(in srgb, var(--column) 60%, transparent);
+  border-left-color: var(--column);
+}
+
+.todo-title { overflow-wrap: anywhere; }
+.todo-id {
+  margin-right: 0.35em;
+  color: var(--muted);
+  font-family: system-ui, sans-serif;
+  font-size: 0.8em;
+}
+.tag {
+  display: inline-block;
+  margin-right: 0.35em;
+  padding: 0 0.4em;
+  border: 1px solid color-mix(in srgb, var(--muted) 50%, transparent);
+  border-radius: 4px;
+  color: var(--muted);
+  font-family: system-ui, sans-serif;
+  font-size: 0.75em;
+  vertical-align: 0.1em;
+}
+
+/* Sub-tasks are read off the markdown: the boxes show a state and never change. */
+.document-body .tasks { list-style: none; padding-left: 0; }
+.task {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0 0.6rem;
+  padding: 0.4rem 0;
+}
+.task + .task { border-top: 1px solid color-mix(in srgb, var(--muted) 15%, transparent); }
+.task input {
+  appearance: none;
+  width: 1rem;
+  height: 1rem;
+  margin: 0.2rem 0 0;
+  border: 1px solid var(--muted);
+  border-radius: 4px;
+  display: grid;
+  place-content: center;
+}
+.task input:checked { background: var(--accent); border-color: var(--accent); }
+.task input:checked::before { content: "✓"; color: #ffffff; font: 700 0.75rem/1 system-ui, sans-serif; }
+.task--done > .task-text { color: var(--muted); text-decoration: line-through; }
+.task-note { grid-column: 2; }
+.task-note > :first-child { margin-top: 0.25rem; }
+
+.hidden { display: none; }
