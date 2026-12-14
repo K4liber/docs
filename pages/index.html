@@ -7,8 +7,8 @@
   <title><!-- @title --></title>
   <style>
     :root {
-      /* Progress Pride flag, in flag order. White and light blue are
-         omitted: white labels fail WCAG AA on them and the white tile blends into the page. */
+      /* Progress Pride flag, in flag order. White is omitted: white labels
+         fail WCAG AA on it and the white tile blends into the page. */
       --memes-bg: #e40303; /* red */
       --contemplations-bg: #ff8c00; /* orange */
       --books-bg: #ffed00; /* yellow */
@@ -16,8 +16,13 @@
       --papers-bg: #004dff; /* blue */
       --tables-quotes-bg: #750787; /* violet */
       --about-bg: #ffafc8; /* pink */
+      --jobs-bg: #74d7ee; /* light blue */
       --videos-bg: #613915; /* brown */
       --websites-bg: #000000; /* black */
+      /* The flag has no colour left for these: they are stripes of the rainbow
+         flag's original eight, dropped when it became six. */
+      --todos-bg: #00c0c0; /* turquoise */
+      --side-projects-bg: #400098; /* indigo */
       --label: #ffffff;
       --bg: #faf9f6;
       --fg: #1a1a1a;
@@ -71,13 +76,16 @@
 
     .tile { color: var(--label); }
     .tile--memes { background: var(--memes-bg); }
-    /* dark label: white fails WCAG AA on orange, yellow and pink */
+    /* dark label: white fails WCAG AA on orange, yellow, pink, light blue and turquoise */
     .tile--contemplations { background: var(--contemplations-bg); color: #1a1a1a; }
     .tile--books { background: var(--books-bg); color: #1a1a1a; }
     .tile--health { background: var(--health-bg); }
     .tile--papers { background: var(--papers-bg); }
     .tile--tables-quotes { background: var(--tables-quotes-bg); }
     .tile--about { background: var(--about-bg); color: #1a1a1a; }
+    .tile--jobs { background: var(--jobs-bg); color: #1a1a1a; }
+    .tile--side-projects { background: var(--side-projects-bg); }
+    .tile--todos { background: var(--todos-bg); color: #1a1a1a; }
     .tile--videos { background: var(--videos-bg); }
     .tile--websites { background: var(--websites-bg); }
 
@@ -101,6 +109,10 @@
       <a class="tile tile--tables-quotes" href="tables/?file=quotes">quotes</a>
       <a class="tile tile--videos" href="tables/?file=videos">videos</a>
       <a class="tile tile--websites" href="tables/?file=websites">websites</a>
+      <a class="tile tile--jobs" href="jobs/">jobs</a>
+      <a class="tile tile--side-projects" href="side-projects/">side projects</a>
+      <!-- placeholder: gets href="todos/" once the page exists -->
+      <a class="tile tile--todos">todos</a>
       <a class="tile tile--about" href="about/">about</a>
     </nav>
   </main>

@@ -7,6 +7,8 @@ on:
       - "pages/**"
       - "memes/**"
       - "contemplations/**"
+      - "jobs/**"
+      - "side-projects/**"
       - "resources/**"
       - "README.md"
 permissions:
@@ -48,9 +50,12 @@ jobs:
           mkdir -p _site/memes
           cp memes/* _site/memes/
           python pages/scripts/build_memes_manifest.py _site/memes
-          mkdir -p _site/contemplations
-          cp contemplations/* _site/contemplations/
-          python pages/scripts/build_contemplations_manifest.py _site/contemplations
+          # Markdown sections are all rendered by the same page, each from its own manifest.
+          for section in contemplations jobs side-projects; do
+            mkdir -p _site/$section
+            cp $section/* _site/$section/
+            python pages/scripts/build_documents_manifest.py _site/$section
+          done
           python pages/scripts/build_about.py README.md _site/about _site/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

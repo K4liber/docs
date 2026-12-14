@@ -43,7 +43,7 @@ h1 { font-size: 2.2rem; margin: 0; }
 }
 .back a:hover { color: var(--accent); }
 
-/* Date headings only: the headings inside an expanded contemplation keep the prose styles. */
+/* Date headings only: the headings inside an expanded document keep the prose styles. */
 .group > h2 {
   font-family: system-ui, sans-serif;
   font-size: 0.8rem;
@@ -57,25 +57,25 @@ h1 { font-size: 2.2rem; margin: 0; }
 }
 .group:first-child > h2 { margin-top: 1rem; }
 
-.contemplations {
+.documents {
   display: flex;
   flex-direction: column;
   gap: 1rem;
 }
 
-/* One card per contemplation: a toggle with the title and, underneath, the
+/* One card per document: a toggle with the title and, underneath, the
    rendered markdown, shown in place when the toggle is pressed. */
-.contemplation {
+.document {
   background: var(--card);
   border: 1px solid color-mix(in srgb, var(--muted) 30%, transparent);
   border-radius: 10px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
 }
-.contemplation:has(.contemplation-toggle:hover) {
+.document:has(.document-toggle:hover) {
   border-color: color-mix(in srgb, var(--accent) 60%, transparent);
 }
 
-.contemplation-toggle {
+.document-toggle {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -90,51 +90,51 @@ h1 { font-size: 2.2rem; margin: 0; }
   border-radius: inherit;
   cursor: pointer;
 }
-.contemplation-toggle:hover,
-.contemplation-toggle:focus-visible { color: var(--accent); }
+.document-toggle:hover,
+.document-toggle:focus-visible { color: var(--accent); }
 
 .chevron { color: var(--muted); }
-.contemplation-toggle[aria-expanded="true"] .chevron { transform: rotate(90deg); }
+.document-toggle[aria-expanded="true"] .chevron { transform: rotate(90deg); }
 
-.contemplation-body {
+.document-body {
   padding: 0 1.1rem 1.1rem;
   border-top: 1px solid color-mix(in srgb, var(--muted) 30%, transparent);
   line-height: 1.6;
   overflow-wrap: anywhere;
 }
-.contemplation-body > :first-child { margin-top: 1rem; }
-.contemplation-body > :last-child { margin-bottom: 0; }
+.document-body > :first-child { margin-top: 1rem; }
+.document-body > :last-child { margin-bottom: 0; }
 
-.contemplation-body p,
-.contemplation-body ul,
-.contemplation-body ol,
-.contemplation-body pre { margin: 1rem 0 0; }
+.document-body p,
+.document-body ul,
+.document-body ol,
+.document-body pre { margin: 1rem 0 0; }
 
-.contemplation-body ul,
-.contemplation-body ol { padding-left: 1.4rem; }
+.document-body ul,
+.document-body ol { padding-left: 1.4rem; }
 
-.contemplation-body h2 { font-size: 1.4rem; margin: 2rem 0 0; }
-.contemplation-body h3,
-.contemplation-body h4,
-.contemplation-body h5,
-.contemplation-body h6 { font-size: 1.15rem; margin: 1.5rem 0 0; }
+.document-body h2 { font-size: 1.4rem; margin: 2rem 0 0; }
+.document-body h3,
+.document-body h4,
+.document-body h5,
+.document-body h6 { font-size: 1.15rem; margin: 1.5rem 0 0; }
 
-.contemplation-body a { color: var(--accent); }
+.document-body a { color: var(--accent); }
 
-.contemplation-body code {
+.document-body code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.9em;
   padding: 0.1em 0.35em;
   background: color-mix(in srgb, var(--muted) 15%, transparent);
   border-radius: 4px;
 }
-.contemplation-body pre {
+.document-body pre {
   padding: 0.85rem 1rem;
   background: color-mix(in srgb, var(--muted) 15%, transparent);
   border-radius: 8px;
   overflow-x: auto;
 }
-.contemplation-body pre code { padding: 0; background: none; }
+.document-body pre code { padding: 0; background: none; }
 
 /* "$$…$$" stays on a line of its own and scrolls rather than widening the card. */
 .math--display { display: block; overflow-x: auto; }
