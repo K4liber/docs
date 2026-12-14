@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[2]
 CSV_DIR = ROOT / "resources"
 OUT_DIR = Path(__file__).resolve().parents[1] / "tables" / "data"
 # CSV stems that are rendered by their own page and must not become tables.
-EXCLUDED_STEMS = {"contemplations"}
+EXCLUDED_STEMS: set[str] = set()
 
 
 def read_table(path: Path) -> dict:
