@@ -8,7 +8,9 @@ Every *.csv in resources/ becomes a table (except stems listed in
 EXCLUDED_STEMS, which are rendered by their own page), so a new CSV only
 needs to be dropped in and linked from pages/index.html. Cells are kept
 verbatim (embedded newlines included); the csv module handles quoting
-and CRLF.
+and CRLF. Rows are listed in file order, except for stems in
+NEWEST_FIRST_STEMS, whose rows are reversed so that the last one added to
+the CSV is the first one on the page.
 """
 
 import csv
@@ -20,6 +22,9 @@ CSV_DIR = ROOT / "resources"
 OUT_DIR = Path(__file__).resolve().parents[1] / "tables" / "data"
 # CSV stems that are rendered by their own page and must not become tables.
 EXCLUDED_STEMS: set[str] = set()
+# CSV stems whose new rows are appended at the end of the file and which are
+# shown the other way round, so that the last one added comes first.
+NEWEST_FIRST_STEMS: set[str] = {"quotes"}
 
 
 def read_table(path: Path) -> dict:
@@ -31,6 +36,8 @@ def read_table(path: Path) -> dict:
         except StopIteration:
             columns = []
         rows = [row for row in reader if any(cell.strip() for cell in row)]
+    if path.stem in NEWEST_FIRST_STEMS:
+        rows.reverse()
     return {
         "name": path.stem,
         "columns": columns,
