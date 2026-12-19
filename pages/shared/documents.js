@@ -54,7 +54,8 @@ function render() {
     section.className = "group";
 
     const heading = document.createElement("h2");
-    heading.textContent = `${group.when} · ${group.items.length}`;
+    // A lone document needs no count; only a date shared by several documents says how many.
+    heading.textContent = group.items.length > 1 ? `${group.when} · ${group.items.length}` : group.when;
     section.appendChild(heading);
 
     const list = document.createElement("div");

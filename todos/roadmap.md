@@ -2,6 +2,15 @@
 
 ## IN PROGRESS
 
+### 6. [TRAVEL/HOBBY] Watch a Premier League match in the stadium
+
+- [x] Ask Pawel to get tickets from Brighton - City match in January 2027
+- [ ] Book flights and hotel for the match and London sightseeing
+
+### 7. [WORK] Create the next DefinIT course ("System desing", "Computer hardware", "Computer networks", "Test-Driven System Design"?)
+
+- [ ] Created "LLM-based systems" course
+
 ### 3. [HEALTH] Run 10 km below 1 hour
 
 ### 4. [HEALTH] Do a muscle-up
@@ -29,10 +38,6 @@ Requirements:
 
 - [ ] Find a company (one person is enough)
 - [ ] Book flights
-
-### 6. [TRAVEL/HOBBY] Watch a Premier League match in the stadium
-
-### 7. [WORK] Create the next DefinIT course ("System desing", "Computer hardware", "Computer networks", "Test-Driven System Design"?)
 
 ### 8. [LEARNING] Learn Esperanto
 

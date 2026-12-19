@@ -1,3 +1,49 @@
 # Jan Bielecki docs
 
 I gather here different notes, ideas and thoughts that I find useful. Some of them are related to my work, some of them are just random stuff I find interesting. The notes could be also useful for other people. A lot of links are included to external resources, so I can easily find them later if I want to read them again or share them with someone.
+
+The home page is a grid of tiles, one per section. Each section is described below.
+
+## memes
+
+Memes I wanted to keep, grouped by the day I saved them, newest first.
+
+## notes
+
+Short texts with ideas that are too small for a project but too good to forget: opinions, half-theories and a few longer notes. One markdown file per note, newest first.
+
+## books
+
+Books I have read, I am reading or I want to read, with the author, the dates and where my copy came from.
+
+## tamagotchi
+
+My body as a tamagotchi: the health habits that keep it alive. Each habit has the day it started and, if it did not survive, the day it ended.
+
+## papers
+
+Scientific papers I have read or plan to read, with the authors, the year and how far I got.
+
+## quotes
+
+Quotes I want to keep. The search box ranks them by meaning, so a thought written in your own words finds the quote behind it.
+
+## videos
+
+Videos and playlists worth watching again, mostly about mathematics, physics and machine learning.
+
+## websites
+
+Links I want to find again, from a free PDF editor to roadmaps for learning IT.
+
+## jobs
+
+Where I have worked, one entry per position, so a promotion gets its own entry: the dates, the role and what I did there.
+
+## sideline
+
+Things I built and researched next to my jobs and during my studies. One page per project, with links to the code and the papers.
+
+## todos
+
+Everything I have to do, as a board with four columns: in progress, backlog, done and abandoned. Click a todo to see its description and checklist.

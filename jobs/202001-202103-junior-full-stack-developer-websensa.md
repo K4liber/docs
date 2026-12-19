@@ -1,6 +1,6 @@
-# Websensa
+# Junior Full Stack Developer, Websensa
 
-## Junior Full Stack Developer in ecommerce
+Full-time · Warsaw, Mazowieckie, Poland
 
 Development of micro-services system for e-commerce together with web application for the system.
 

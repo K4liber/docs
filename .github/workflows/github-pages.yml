@@ -8,7 +8,7 @@ on:
       - "memes/**"
       - "notes/**"
       - "jobs/**"
-      - "side-projects/**"
+      - "sideline/**"
       - "todos/**"
       - "resources/**"
       - "README.md"
@@ -52,7 +52,7 @@ jobs:
           cp memes/* _site/memes/
           python pages/scripts/build_memes_manifest.py _site/memes
           # Markdown sections are all rendered by the same page, each from its own manifest.
-          for section in notes jobs side-projects; do
+          for section in notes jobs sideline; do
             mkdir -p _site/$section
             cp $section/* _site/$section/
             python pages/scripts/build_documents_manifest.py _site/$section
