@@ -47,3 +47,7 @@ Requirements:
 
 - [ ] Find a company (one person is enough)
 - [ ] Book flights
+
+## DONE
+
+## ABANDONED

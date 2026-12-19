@@ -6,7 +6,7 @@ The home page is a grid of tiles, one per section. Each section is described bel
 
 ## memes
 
-Memes I wanted to keep, grouped by the day I saved them, newest first.
+Memes I wanted to keep, grouped by the day I saved them, newest first. Most of them are "reacton memes" that can be utilized in a conversation.
 
 ## notes
 
@@ -46,4 +46,4 @@ Things I built and researched next to my jobs and during my studies. One page pe
 
 ## todos
 
-Everything I have to do, as a board with four columns: in progress, backlog, done and abandoned. Click a todo to see its description and checklist.
+Two lists: the board with everything I have to do, and the roadmap with the bigger, long-term tasks. Both are boards with the columns in progress, backlog (called todo on the roadmap), done and abandoned. Click a todo to see its description and checklist.

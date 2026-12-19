@@ -13,6 +13,8 @@ main { max-width: 1100px; }
 .column--in-progress { --column: #ff8c00; --on-column: #1a1a1a; }
 .column--done { --column: #008026; }
 .column--abandoned { --column: #6b6b6b; }
+/* the roadmap calls its backlog "TODO"; same colour, same meaning */
+.column--todo { --column: #004dff; }
 
 /* Column show/hide toolbar: a button per column, filled while the column is visible. */
 .pager {
@@ -39,6 +41,13 @@ main { max-width: 1100px; }
 .pager button.active { background: var(--column); border-color: var(--column); color: var(--on-column); }
 .pager .reset { margin-left: 0.75rem; font-style: italic; }
 .pager .reset:hover { border-color: var(--accent); color: var(--accent); }
+
+/* The switch between the lists sits under the title, the column toolbar under
+   the status line.  The list on screen is outlined rather than filled, so that
+   it is not mistaken for one of the column buttons below. */
+.pager--lists { margin-top: 0.75rem; }
+.pager--lists + .subtitle { margin-top: 0.75rem; }
+.pager--lists button.active { background: var(--card); border-color: var(--accent); color: var(--accent); }
 
 /* As many columns side by side as fit at a readable width; the rest wrap below. */
 .board {

@@ -1,17 +1,18 @@
 // The manifest is generated at deploy time by pages/scripts/build_board_manifest.py
-// from todos/board.md: the board's columns, each with its todos, their bodies
-// already rendered to HTML.
+// from the markdown files in todos/: each list (board.md, roadmap.md) with its
+// columns, each with its todos, their bodies already rendered to HTML.
 import { createCard } from "../shared/card.js";
 
 const statusEl = document.getElementById("status");
+const listsEl = document.getElementById("lists");
 const toolbarEl = document.getElementById("toolbar");
 const boardEl = document.getElementById("board");
 
-let board = null;
+let manifest = null;
 try {
   const response = await fetch("manifest.json", { cache: "no-store" });
   if (!response.ok) throw new Error(`manifest.json: ${response.status} ${response.statusText}`);
-  board = await response.json();
+  manifest = await response.json();
 } catch (error) {
   console.error(error);
   statusEl.textContent = "board not found";
@@ -64,21 +65,26 @@ function renderColumn(column) {
   return section;
 }
 
-// A button per column, filled with the column's colour while the column is
-// shown, like the column buttons of the tables.
-function renderToolbar(columns, sections) {
-  const shown = columns.map(() => true);
+// The columns hidden in a list stay hidden while the reader looks at another one.
+const shownColumns = new Map();
+
+// A button per column of the list on screen, filled with the column's colour
+// while the column is shown, like the column buttons of the tables.
+function renderToolbar(list, sections) {
+  const shown = shownColumns.get(list.name) ?? list.columns.map(() => true);
+  shownColumns.set(list.name, shown);
   const buttons = [];
 
   const update = () => {
-    columns.forEach((_, i) => {
+    list.columns.forEach((_, i) => {
       sections[i].classList.toggle("hidden", !shown[i]);
       buttons[i].classList.toggle("active", shown[i]);
       buttons[i].setAttribute("aria-pressed", String(shown[i]));
     });
   };
 
-  columns.forEach((column, i) => {
+  toolbarEl.replaceChildren();
+  list.columns.forEach((column, i) => {
     const button = document.createElement("button");
     button.type = "button";
     // the column's class is where its colour comes from
@@ -106,10 +112,36 @@ function renderToolbar(columns, sections) {
   update();
 }
 
-if (board) {
-  const sections = board.columns.map(renderColumn);
-  boardEl.append(...sections);
-  renderToolbar(board.columns, sections);
-  const todos = board.columns.reduce((sum, column) => sum + column.tasks.length, 0);
-  statusEl.textContent = `${todos} todos · click a column button to hide it · click a todo to expand it`;
+if (manifest) {
+  // Puts a list on screen: its columns, the column buttons for them and its count.
+  function show(list) {
+    const sections = list.columns.map(renderColumn);
+    boardEl.replaceChildren(...sections);
+    renderToolbar(list, sections);
+    const todos = list.columns.reduce((sum, column) => sum + column.tasks.length, 0);
+    statusEl.textContent = `${todos} todos · click a column button to hide it · click a todo to expand it`;
+    listButtons.forEach((button, i) => {
+      const active = manifest.lists[i] === list;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+    // The list is kept in the address, like the table of the tables page (?file=),
+    // so that a link can open the roadmap and a reload stays on it.
+    history.replaceState(null, "", list === manifest.lists[0] ? location.pathname : `?list=${list.name}`);
+  }
+
+  // A button per list, marked as the one on screen.
+  const listButtons = manifest.lists.map((list) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = list.name;
+    button.setAttribute("aria-pressed", "false");
+    button.addEventListener("click", () => show(list));
+    listsEl.appendChild(button);
+    return button;
+  });
+
+  // the first list, the board, unless the address asks for another one
+  const asked = new URLSearchParams(location.search).get("list");
+  show(manifest.lists.find((list) => list.name === asked) || manifest.lists[0]);
 }

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Build manifest.json for the todos page from a board markdown file.
+"""Build manifest.json for the todos page from the markdown files in todos/.
 
-``board.md`` is a stack of level-two sections, one per column, each holding
+``board.md`` holds the todos at hand and ``roadmap.md`` the bigger, long-term
+ones.  Each is a stack of level-two sections, one per column, each holding
 level-three headings, one per todo::
 
     ## IN PROGRESS
@@ -14,8 +15,9 @@ level-three headings, one per todo::
 
 A todo is numbered and may carry tags in leading square brackets.  Its body
 is description paragraphs and a checklist; a paragraph that follows a
-checklist item belongs to that item.  The manifest lists the columns in
-``COLUMNS`` order, each with its todos in file order and their bodies already
+checklist item belongs to that item.  The manifest lists the files in
+``SOURCES`` order, the first being the one the page opens on, each with its
+columns in ``COLUMNS`` order, their todos in file order and the bodies already
 rendered to HTML, and is consumed by ``pages/todos/main.js``.
 """
 
@@ -28,9 +30,12 @@ from pathlib import Path
 
 from markdown_to_html import blocks, inline
 
-BOARD = "board.md"
+# The lists the page can show, the first one being the one it opens on.
+SOURCES = ("board.md", "roadmap.md")
 # The order the board shows its columns in, whatever order the file lists them in.
 COLUMNS = ("BACKLOG", "IN PROGRESS", "DONE", "ABANDONED")
+# The roadmap calls its backlog "TODO": it takes the backlog's place.
+SAME_COLUMN = {"TODO": "BACKLOG"}
 
 COLUMN_RE = re.compile(r"^##\s+(.+?)\s*$")
 TODO_RE = re.compile(r"^###\s+(.+?)\s*$")
@@ -113,11 +118,17 @@ def parse_board(lines: list[str]) -> list[dict]:
     return columns
 
 
-def build_manifest(lines: list[str]) -> dict:
+def build_list(lines: list[str]) -> dict:
+    """Return one list of the page: its columns in the order it shows them."""
     columns = parse_board(lines)
     # the known columns in their usual order, any other one after them in file order
     order = {name: index for index, name in enumerate(COLUMNS)}
-    columns.sort(key=lambda column: order.get(column["name"].upper(), len(order)))
+
+    def place(column: dict) -> int:
+        name = SAME_COLUMN.get(column["name"].upper(), column["name"].upper())
+        return order.get(name, len(order))
+
+    columns.sort(key=place)
     return {"columns": columns}
 
 
@@ -125,18 +136,22 @@ def main(argv: list[str]) -> int:
     if len(argv) != 2:
         sys.exit("usage: build_board_manifest.py todos-dir")
     directory = Path(argv[1])
-    board = directory / BOARD
-    if not board.is_file():
-        sys.exit(f"error: {board} not found")
-    try:
-        lines = board.read_text(encoding="utf-8").splitlines()
-    except (OSError, UnicodeDecodeError) as exc:
-        sys.exit(f"error: cannot read {board}: {exc}")
-    manifest = build_manifest(lines)
+    lists = []
+    for name in SOURCES:
+        path = directory / name
+        if not path.is_file():
+            sys.exit(f"error: {path} not found")
+        try:
+            lines = path.read_text(encoding="utf-8").splitlines()
+        except (OSError, UnicodeDecodeError) as exc:
+            sys.exit(f"error: cannot read {path}: {exc}")
+        lists.append({"name": path.stem, **build_list(lines)})
+    manifest = {"lists": lists}
     out = directory / "manifest.json"
     out.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-    todos = sum(len(column["tasks"]) for column in manifest["columns"])
-    print(f"Wrote {todos} todos in {len(manifest['columns'])} columns to {out}")
+    for board in lists:
+        todos = sum(len(column["tasks"]) for column in board["columns"])
+        print(f'Wrote {todos} todos in {len(board["columns"])} columns of {board["name"]} to {out}')
     return 0
 
 
