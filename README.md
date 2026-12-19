@@ -4,46 +4,46 @@ I gather here different notes, ideas and thoughts that I find useful. Some of th
 
 The home page is a grid of tiles, one per section. Each section is described below.
 
-## memes
+## [memes](https://k4liber.github.io/docs/memes/)
 
 Memes I wanted to keep, grouped by the day I saved them, newest first. Most of them are "reacton memes" that can be utilized in a conversation.
 
-## notes
+## [notes](https://k4liber.github.io/docs/notes/)
 
 Short texts with ideas that are too small for a project but too good to forget: opinions, half-theories and a few longer notes. One markdown file per note, newest first.
 
-## books
+## [books](https://k4liber.github.io/docs/tables/?file=books)
 
 Books I have read, I am reading or I want to read, with the author, the dates and where my copy came from.
 
-## tamagotchi
+## [tamagotchi](https://k4liber.github.io/docs/tables/?file=tamagotchi)
 
 My body as a tamagotchi: the health habits that keep it alive. Each habit has the day it started and, if it did not survive, the day it ended.
 
-## papers
+## [papers](https://k4liber.github.io/docs/tables/?file=papers)
 
 Scientific papers I have read or plan to read, with the authors, the year and how far I got.
 
-## quotes
+## [quotes](https://k4liber.github.io/docs/tables/?file=quotes)
 
 Quotes I want to keep. The search box ranks them by meaning, so a thought written in your own words finds the quote behind it.
 
-## videos
+## [videos](https://k4liber.github.io/docs/tables/?file=videos)
 
-Videos and playlists worth watching again, mostly about mathematics, physics and machine learning.
+Videos and playlists worth watching again or sharing.
 
-## websites
+## [websites](https://k4liber.github.io/docs/tables/?file=websites)
 
-Links I want to find again, from a free PDF editor to roadmaps for learning IT.
+Links I want to find again or share.
 
-## jobs
+## [jobs](https://k4liber.github.io/docs/jobs/)
 
 Where I have worked, one entry per position, so a promotion gets its own entry: the dates, the role and what I did there.
 
-## sideline
+## [sideline](https://k4liber.github.io/docs/sideline/)
 
 Things I built and researched next to my jobs and during my studies. One page per project, with links to the code and the papers.
 
-## todos
+## [todos](https://k4liber.github.io/docs/todos/)
 
-Two lists: the board with everything I have to do, and the roadmap with the bigger, long-term tasks. Both are boards with the columns in progress, backlog (called todo on the roadmap), done and abandoned. Click a todo to see its description and checklist.
+Two lists: the [board](https://k4liber.github.io/docs/todos/) with everything I have to do, and the [roadmap](https://k4liber.github.io/docs/todos/?list=roadmap) with the bigger, long-term tasks. Both are boards with the columns in progress, backlog (called todo on the roadmap), done and abandoned. Click a todo to see its description and checklist.
