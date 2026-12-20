@@ -10,7 +10,7 @@ Memes I wanted to keep, grouped by the day I saved them, newest first. Most of t
 
 ## [notes](https://k4liber.github.io/docs/notes/)
 
-Short texts with ideas that are too small for a project but too good to forget: opinions, half-theories and a few longer notes. One markdown file per note, newest first.
+Short texts with ideas that are too small for a project but too good to forget: opinions, half-theories and a few longer notes. One markdown file per note, newest first. Each note has its own address, shown when it is opened, so a link can share one note on its own.
 
 ## [books](https://k4liber.github.io/docs/tables/?file=books)
 

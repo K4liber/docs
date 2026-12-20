@@ -64,12 +64,14 @@ h1 { font-size: 2.2rem; margin: 0; }
 }
 
 /* One card per document: a toggle with the title and, underneath, the
-   rendered markdown, shown in place when the toggle is pressed. */
+   rendered markdown, shown in place when the toggle is pressed.  A link to one
+   document scrolls it to the top of the screen, with a little air above. */
 .document {
   background: var(--card);
   border: 1px solid color-mix(in srgb, var(--muted) 30%, transparent);
   border-radius: 10px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  scroll-margin-top: 1rem;
 }
 .document:has(.document-toggle:hover) {
   border-color: color-mix(in srgb, var(--accent) 60%, transparent);

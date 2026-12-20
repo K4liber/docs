@@ -40,7 +40,10 @@ async function renderMath(container) {
 }
 
 // ``title`` is one node, so that the toggle keeps exactly two parts: it and the chevron.
-export function createCard(id, title, html) {
+// ``options.open`` is whether the card starts expanded; ``options.onToggle`` is
+// called with the new state whenever the toggle is pressed, but not for the
+// state the card starts in, which the page that asked for it already knows.
+export function createCard(id, title, html, { open = false, onToggle } = {}) {
   const card = document.createElement("article");
   card.className = "document";
 
@@ -75,12 +78,18 @@ export function createCard(id, title, html) {
     link.rel = "noopener";
   }
 
+  function setOpen(expanded) {
+    toggle.setAttribute("aria-expanded", String(expanded));
+    body.hidden = !expanded;
+    if (expanded) renderMath(body);
+  }
+
   toggle.addEventListener("click", () => {
-    const open = toggle.getAttribute("aria-expanded") !== "true";
-    toggle.setAttribute("aria-expanded", String(open));
-    body.hidden = !open;
-    if (open) renderMath(body);
+    const expanded = toggle.getAttribute("aria-expanded") !== "true";
+    setOpen(expanded);
+    onToggle(expanded);
   });
+  if (open) setOpen(true);
 
   card.append(toggle, body);
   return card;
