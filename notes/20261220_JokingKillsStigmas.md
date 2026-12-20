@@ -1,0 +1,5 @@
+# Joking kills all negativity of stigma
+
+Generally, shame is an useful emotion that helps us avoid behaviors that are socially unacceptable. However, when shame is internalized, it can lead to negative self-perception and mental health issues. One way to combat this is through humor and joking.
+
+Whenever we joke about a topic that is typically stigmatized, we can reduce the power of that stigma. Humor allows us to approach sensitive subjects in a way that is less threatening and more relatable. It can create a sense of community and shared understanding, making it easier for individuals to discuss their experiences without fear of judgment. It basically acts as a social lubricant, breaking down barriers and encouraging open dialogue. I would even say that is a form of social therapy, where laughter becomes a tool for healing and connection. Moreover, it is also a really powerfull tool for education and awareness. By using humor to highlight the absurdity of certain stigmas, we can challenge societal norms and encourage critical thinking. This can lead to a shift in public perception and ultimately reduce the stigma associated with various issues.
