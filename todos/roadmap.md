@@ -4,7 +4,8 @@
 
 ### 6. [TRAVEL/HOBBY] Watch a Premier League match in the stadium
 
-- [x] Ask Pawel to get tickets from Brighton - City match in January 2027
+- [x] Ask Pawel to get tickets for Brighton - City match in January 2027
+- [ ] Wait for Pawel to get tickets for Brighton - City match in January 2027
 - [ ] Book flights and hotel for the match and London sightseeing
 
 ### 7. [WORK] Create the next DefinIT course ("System desing", "Computer hardware", "Computer networks", "Test-Driven System Design"?)
@@ -16,10 +17,6 @@
 ### 4. [HEALTH] Do a muscle-up
 
 ### 5. [HEALTH] Do a handstand (without support) for 10 seconds
-
-### 10. [WORK] Write and submit a paper about the "DefinIT" project
-
-- [ ] Ask IMR Press for waiver of the publication fee (see https://www.imrpress.com/journal/KO/page/apc and https://www.imrpress.com/page/article-processing-charges)
 
 ## TODO
 
@@ -51,3 +48,9 @@ Requirements:
 ## DONE
 
 ## ABANDONED
+
+### 10. [WORK] Write and submit a paper about the "DefinIT" project
+
+- [x] Ask IMR Press for waiver of the publication fee (see https://www.imrpress.com/journal/KO/page/apc and https://www.imrpress.com/page/article-processing-charges)
+
+The don't want to waive the fee, so I will not submit the paper.
