@@ -2,11 +2,37 @@
 
 ## IN PROGRESS
 
+### 28. Download Potoczek (messager) photos from 2026 to external drive
+
+- [x] Trigger the download into Google Drive
+- [ ] Save the downloaded photos to the external drive
+
 ### 27. Decide what to do in New Year Eve 2026/27
 
 I will probably just stay in Potoczek. But maybe the plan will change, I am open for alternatives.
 
 I bought a bus ticket for Sunday, 20261227, I will probably come back to Warsaw.
+
+## BACKLOG
+
+### 23. Change the chain on my bike
+
+- [ ] Buy the same chain as the one I have now
+- [ ] Change the chain on my bike
+
+### 9. Change the internet agreement to the new address
+
+## DONE
+
+### 10. Send Messenger photos to my mom
+
+- [x] Check if I have Messenger photos on the desktop of my private laptop
+
+I have multimedia from Potoczek chat from 2020-2024, but not from 2025.
+
+- [x] Download missing photos and videos from 2025 to my mom's Google Drive
+- [x] Upload 2020-2024 photos to an external drive and upload to my mom's Google Drive
+- [x] Check if all photos and videos are uploaded
 
 ### 25. Buy presents for Christmas 2026 (up to ~50 PLN each)
 
@@ -32,28 +58,7 @@ https://allegro.pl/oferta/atlas-golebi-polskie-rasy-opis-63-golebi-manfred-uglor
 
 https://allegro.pl/oferta/atlas-roslin-200-polskich-gatunkow-aleksandra-halarewicz-tw-sbm-15863308807
 
-- [ ] Bring all the gifts to my mom's place
-
-### 10. Send Messenger photos to my mom
-
-- [x] Check if I have Messenger photos on the desktop of my private laptop
-
-I have multimedia from Potoczek chat from 2020-2024, but not from 2025.
-
-- [x] Download missing photos and videos from 2025 to my mom's Google Drive
-- [x] Upload 2020-2024 photos to an external drive and upload to my mom's Google Drive
-- [ ] Check if all photos and videos are uploaded
-
-## BACKLOG
-
-### 23. Change the chain on my bike
-
-- [ ] Buy the same chain as the one I have now
-- [ ] Change the chain on my bike
-
-### 9. Change the internet agreement to the new address
-
-## DONE
+- [x] Bring all the gifts to my mom's place
 
 ### 26. [20261124] Decide about going to Andora for a New Year skiing trip
 
