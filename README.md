@@ -6,7 +6,7 @@ The home page is a grid of tiles, one per section. Each section is described bel
 
 ## [memes](https://k4liber.github.io/docs/memes/)
 
-Memes I wanted to keep, grouped by the day I saved them, newest first. Most of them are "reacton memes" that can be utilized in a conversation.
+Memes I wanted to keep, grouped by the day I saved them, newest first. Search for words in the image, a scene or a reaction. GitHub Actions reads the text and generates short descriptions when the site is built. Your browser ranks the memes using the same search model as the quotes page.
 
 ## [notes](https://k4liber.github.io/docs/notes/)
 

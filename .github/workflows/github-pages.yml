@@ -34,15 +34,32 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
+          cache-dependency-path: .github/workflows/github-pages.yml
 
-      - name: Install sentence-transformers
-        run: pip install sentence-transformers
+      - name: Install search dependencies
+        run: |
+          pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          pip install sentence-transformers 'transformers>=4.53,<5' pillow
 
       - name: Build embeddings
         run: python pages/scripts/build_embeddings.py
 
       - name: Build tables
         run: python pages/scripts/build_tables.py
+
+      - uses: actions/cache@v4
+        id: meme-cache
+        with:
+          path: .meme-cache
+          key: memes-${{ hashFiles('pages/scripts/build_*embeddings.py', '.github/workflows/github-pages.yml') }}-${{ hashFiles('memes/**') }}
+          restore-keys: |
+            memes-${{ hashFiles('pages/scripts/build_*embeddings.py', '.github/workflows/github-pages.yml') }}-
+
+      - name: Install OCR for new memes
+        if: steps.meme-cache.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y tesseract-ocr tesseract-ocr-pol
 
       - name: Assemble site
         run: |
@@ -51,6 +68,7 @@ jobs:
           mkdir -p _site/memes
           cp memes/* _site/memes/
           python pages/scripts/build_memes_manifest.py _site/memes
+          python pages/scripts/build_meme_embeddings.py
           # Markdown sections are all rendered by the same page, each from its own manifest.
           for section in notes jobs sideline; do
             mkdir -p _site/$section

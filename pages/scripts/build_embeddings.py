@@ -9,13 +9,19 @@ import csv
 import json
 from pathlib import Path
 
-from sentence_transformers import SentenceTransformer
-
 ROOT = Path(__file__).resolve().parents[2]
 CSV_PATH = ROOT / "resources" / "quotes.csv"
 # Dotted name so the tables page never lists it as a table (it only loads ?file=<stem>).
 OUT_PATH = Path(__file__).resolve().parents[1] / "tables" / "data" / "quotes.embeddings.json"
 MODEL = "sentence-transformers/all-MiniLM-L6-v2"
+
+
+def embed(texts: list[str]) -> list[str]:
+    from sentence_transformers import SentenceTransformer
+
+    model = SentenceTransformer(MODEL)
+    vectors = model.encode(texts, normalize_embeddings=True).astype("<f4")
+    return [base64.b64encode(v.tobytes()).decode("ascii") for v in vectors]
 
 
 def main() -> None:
@@ -27,16 +33,8 @@ def main() -> None:
             if quote:
                 rows.append({"quote": quote, "author": author})
 
-    model = SentenceTransformer(MODEL)
-    vectors = model.encode(
-        [f'{r["quote"]} — {r["author"]}' for r in rows],
-        normalize_embeddings=True,
-    ).astype("<f4")  # little-endian float32, matches Float32Array in main.js
-
-    data = [
-        {**r, "vector": base64.b64encode(v.tobytes()).decode("ascii")}
-        for r, v in zip(rows, vectors)
-    ]
+    vectors = embed([f'{r["quote"]} — {r["author"]}' for r in rows])
+    data = [{**r, "vector": v} for r, v in zip(rows, vectors, strict=True)]
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)  # CI runs this before build_tables.py
     OUT_PATH.write_text(json.dumps(data), encoding="utf-8")
     print(f"Wrote {len(data)} embeddings to {OUT_PATH}")

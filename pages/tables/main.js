@@ -12,6 +12,8 @@
 // The cosine similarity becomes a regular "similarity" column, so it can be
 // sorted with the same header arrows as any other column.
 
+import { decodeVector, dotProduct, loadExtractor } from "../shared/semantic-search.js";
+
 const $ = (id) => document.getElementById(id);
 
 const statusEl = $("status");
@@ -247,19 +249,6 @@ function normalizeQuote(text) {
   return text.trim().replace(/^["'“”‘’]+|["'“”‘’]+$/g, "").replace(/\s+/g, " ");
 }
 
-// Embeddings are base64 little-endian float32 (384 values = 1536 bytes),
-// already normalized to unit length, so cosine similarity is a dot product.
-function decodeVector(base64) {
-  const bytes = Uint8Array.from(atob(base64), (c) => c.charCodeAt(0));
-  return new Float32Array(bytes.buffer);
-}
-
-function dotProduct(a, b) {
-  let dot = 0;
-  for (let i = 0; i < a.length; i++) dot += a[i] * b[i];
-  return dot;
-}
-
 // Appends the (still empty) similarity column to the data before rendering,
 // and reveals the search bar that will fill it.
 function addSimilarityColumn(data) {
@@ -279,9 +268,9 @@ async function startSemanticSearch(data, { columnCells, sortBy, restoreOrder }) 
   const cells = columnCells[simIndex];
 
   try {
-    const [embeddingsResponse, { pipeline, env }] = await Promise.all([
+    const [embeddingsResponse, extractor] = await Promise.all([
       fetch("./data/quotes.embeddings.json", { cache: "no-store" }),
-      import("https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2"),
+      loadExtractor(),
     ]);
     if (!embeddingsResponse.ok) throw new Error(`HTTP ${embeddingsResponse.status}`);
     const embeddings = await embeddingsResponse.json();
@@ -289,12 +278,6 @@ async function startSemanticSearch(data, { columnCells, sortBy, restoreOrder }) 
     for (const entry of embeddings) {
       vectors.set(normalizeQuote(entry.quote), decodeVector(entry.vector));
     }
-
-    // transformers.js would otherwise look for ./models/ first and log 404s.
-    env.allowLocalModels = false;
-    const extractor = await pipeline("feature-extraction", "Xenova/all-MiniLM-L6-v2", {
-      quantized: true,
-    });
 
     const rowVectors = data.rows.map((row) => vectors.get(normalizeQuote(row[quoteIndex])) || null);
     const matched = rowVectors.filter(Boolean).length;

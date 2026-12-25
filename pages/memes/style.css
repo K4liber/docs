@@ -33,6 +33,17 @@ main {
 
 h1 { font-size: 2.2rem; margin: 0; }
 .subtitle { color: var(--muted); margin-top: 0.25rem; }
+#search {
+  width: 100%;
+  margin: 1.5rem 0 0.5rem;
+  font: 1.05rem Georgia, serif;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--muted);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--fg);
+}
+#search:focus { outline: 2px solid var(--accent); border-color: transparent; }
 
 .back { margin: 0 0 1rem; }
 .back a {
