@@ -12,7 +12,7 @@
 
 - [ ] Created "LLM-based systems" course
 
-### 3. [HEALTH] Run 10 km below 1 hour
+### 11. [HEALTH] Run 10 km below 50 minutes
 
 ### 4. [HEALTH] Do a muscle-up
 
@@ -46,6 +46,8 @@ Requirements:
 - [ ] Book flights
 
 ## DONE
+
+### 3. [HEALTH] Run 10 km below 1 hour
 
 ## ABANDONED
 
