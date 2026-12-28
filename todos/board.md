@@ -2,11 +2,6 @@
 
 ## IN PROGRESS
 
-### 28. Download Potoczek (messager) photos from 2026 to external drive
-
-- [x] Trigger the download into Google Drive
-- [ ] Save the downloaded photos to the external drive
-
 ### 27. Decide what to do in New Year Eve 2026/27
 
 I will probably just stay in Potoczek. But maybe the plan will change, I am open for alternatives.
@@ -23,6 +18,11 @@ I bought a bus ticket for Sunday, 20261227, I will probably come back to Warsaw.
 ### 9. Change the internet agreement to the new address
 
 ## DONE
+
+### 28. Download Potoczek (messager) photos from 2026 to external drive
+
+- [x] Trigger the download into Google Drive
+- [x] Save the downloaded photos to the external drive
 
 ### 10. Send Messenger photos to my mom
 

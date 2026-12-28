@@ -11,6 +11,9 @@
 // (./data/quotes.embeddings.json, built by pages/scripts/build_embeddings.py).
 // The cosine similarity becomes a regular "similarity" column, so it can be
 // sorted with the same header arrows as any other column.
+//
+// The books table does not open in data order but sorted on "Start", newest
+// first, so what is being read right now is on top.
 
 import { decodeVector, dotProduct, loadExtractor } from "../shared/semantic-search.js";
 
@@ -369,6 +372,11 @@ if (!file) {
 
     const { columnCells, sortBy, restoreOrder } = renderTable(data);
     renderToolbar(data.columns, columnCells);
+
+    // Same skeleton as a click on the "Start" ▼ arrow: the dated rows come
+    // first (newest on top), then "to read" / "to consider", then the undated.
+    const start = data.columns.indexOf("Start");
+    if (file === "books" && start !== -1) sortBy(start, SORT_DIRECTIONS[1]);
 
     if (semantic) startSemanticSearch(data, { columnCells, sortBy, restoreOrder });
   } catch (error) {
