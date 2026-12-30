@@ -32,10 +32,6 @@ Requirements:
 
 ### 6. [TRAVEL/HOBBY] Watch a Premier League match in the stadium
 
-### 8. [LEARNING] Learn Esperanto
-
-- [ ] Read "Język międzynarodowy. Przedmowa i podręcznik kompletny" by L. L. Zamenhof
-
 ### 9. [TRAVEL/CULTURE] Travel to London
 
 - [ ] Find a company (one person is enough)
@@ -52,3 +48,9 @@ Requirements:
 - [x] Ask IMR Press for waiver of the publication fee (see https://www.imrpress.com/journal/KO/page/apc and https://www.imrpress.com/page/article-processing-charges)
 
 The don't want to waive the fee, so I will not submit the paper.
+
+### 8. [LEARNING] Learn Esperanto
+
+- [ ] Read "Język międzynarodowy. Przedmowa i podręcznik kompletny" by L. L. Zamenhof
+
+Its sounds a bit like a waste of time, I will focus on improving my English and ... Polish.
