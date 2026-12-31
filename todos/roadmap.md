@@ -4,7 +4,8 @@
 
 ### 7. [WORK] Create the next DefinIT course ("System desing", "Computer hardware", "Computer networks", "Test-Driven System Design"?)
 
-- [ ] Created "LLM-based systems" course
+- [x] Created "LLM-based systems" course
+- [ ] Review each definition in the course and check if it is correct and complete
 
 ### 11. [HEALTH] Run 10 km below 50 minutes
 
@@ -15,6 +16,8 @@
 ## TODO
 
 ### 1. [FINANCE] Buy a flat in Warsaw
+
+Maybe its better to wait another year and figure out what happens with my life and career. So now the estimate date of purchase is not the next year, but 2028.
 
 Requirements:
 
